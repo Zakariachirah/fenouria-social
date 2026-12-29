@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'essai = fabrique sans publier'
+        description: 'essai = fabrique sans publier ; verifier = teste les connexions'
         type: choice
-        options: [essai, publier]
+        options: [essai, verifier, publier]
         default: essai
       theme:
         description: 'Vide = programme de la semaine'
@@ -54,7 +54,7 @@ jobs:
           FORMAT: ${{ inputs.format }}
         run: |
           options=()
-          if [ "$MODE" != publier ]; then options+=(--essai); fi
+          if [ "$MODE" = verifier ]; then options+=(--verifier); elif [ "$MODE" != publier ]; then options+=(--essai); fi
           if [ -n "$THEME" ]; then options+=(--theme "$THEME"); fi
           if [ -n "$FORMAT" ]; then options+=(--format "$FORMAT"); fi
           python publier.py "${options[@]}"

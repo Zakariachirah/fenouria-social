@@ -18,6 +18,7 @@ class Faux(http.server.BaseHTTPRequestHandler):
         if 'refresh_access_token' in self.path: return self.rep(dict(access_token='NOUVEAU', expires_in=5184000))
         if 'assigned_instagram_accounts' in self.path: return self.rep(dict(data=[dict(id='7', username='riad_bleu_azahraa'), dict(id='42', username=Faux.nom)]))
         if '/media?' in self.path: return self.rep(dict(data=Faux.publies))
+        if 'content_publishing_limit' in self.path: return self.rep(dict(data=[dict(quota_usage=0)]))
         if '/me?' in self.path: return self.rep(dict(username=Faux.nom, user_id='1'))
         self.rep(dict(status_code='FINISHED', permalink='https://www.instagram.com/p/x/'))
     def do_POST(self):
@@ -53,6 +54,10 @@ class Publication(Base):
         self.assertEqual(instagram.jeton_actuel('EAAx', '/inexistant', J), 'EAAx')
         Faux.nom = 'autre'
         with self.assertRaises(instagram.Erreur): instagram.Instagram('EAAx').compte()
+    def test_verifier_ne_publie_rien(self):
+        with mock.patch.object(redaction, 'claude', return_value=dict(numero=7, raison='x')), mock.patch.dict(os.environ, IG_TOKEN='EAAx'), mock.patch.object(sys, 'argv', ['p', '--verifier']):
+            publier.main()
+        self.assertEqual(Faux.recu, [])
     def test_reel(self):
         instagram.Instagram('J').publier('reel', ['https://a/reel.mp4', 'https://a/c.jpg'], 'Bonjour', J)
         self.assertEqual(Faux.recu[0][1]['media_type'], 'REELS')

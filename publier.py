@@ -46,12 +46,36 @@ def heberger(fichiers):
     return [(f'https://cdn.jsdelivr.net/gh/{depot}@{sha}/{f.name}' if f.suffix == '.mp4' else f'https://raw.githubusercontent.com/{depot}/{sha}/{f.name}') for f in fichiers]
 
 
+def verifier(origine, jour, reg):
+    """Teste Instagram et Claude, en lecture seule."""
+    pannes = []
+    try:
+        if not origine:
+            raise RuntimeError('secret IG_TOKEN absent')
+        ig = instagram.Instagram(instagram.jeton_actuel(origine, R / 'etat/jeton.enc', jour))
+        nom = ig.compte()['username']
+        n = len(ig.appel(f'{ig.v}/{ig.moi}/media?fields=id&limit=5').get('data', []))
+        quota = ig.appel(f'{ig.v}/{ig.moi}/content_publishing_limit?fields=quota_usage').get('data', [{}])[0].get('quota_usage')
+        print(f'::notice title=Instagram::Connecté à @{nom}, {n} publications lues, {quota} publiée(s) par ce système en 24 h')
+    except Exception as e:
+        pannes.append('Instagram'); print(f'::error title=Instagram::{e}')
+    try:
+        c = redaction.claude('Réponds en français.', 'Choisis le numéro 7.', redaction.CHOIX, reg['modele'])
+        print(f"::notice title=Claude::Claude répond ({c['numero']})")
+    except Exception as e:
+        pannes.append('Claude'); print(f'::warning title=Claude::{e}')
+    if 'Instagram' in pannes:
+        sys.exit(1)
+
+
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('--essai', action='store_true'); a.add_argument('--theme'); a.add_argument('--format', choices=['carrousel', 'reel'])
+    a = argparse.ArgumentParser(); a.add_argument('--essai', action='store_true'); a.add_argument('--verifier', action='store_true', help='teste les connexions sans rien fabriquer ni publier'); a.add_argument('--theme'); a.add_argument('--format', choices=['carrousel', 'reel'])
     a = a.parse_args()
     reg = json.loads((R / 'reglages.json').read_text()); hist = json.loads(JOURNAL.read_text()) if JOURNAL.exists() else []
     jour = dt.datetime.now(dt.timezone.utc).date()   # le Maroc est à l'heure GMT toute l'année depuis septembre 2026
     origine = os.environ.get('IG_TOKEN', '').strip()
+    if a.verifier:
+        return verifier(origine, jour, reg)
     essai = a.essai or not origine
     if not essai and not reg['actif']:
         return print('En pause : « actif » est à false dans reglages.json.')
