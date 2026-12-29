@@ -29,7 +29,7 @@ Un jour carrousel, un jour reel : chaque sujet change de format d'une semaine à
 - En cas de panne, GitHub envoie un e-mail au propriétaire du dépôt.
 
 ## Secrets (Settings → Secrets and variables → Actions)
-- `IG_TOKEN` : jeton Instagram, valable 60 jours et renouvelé tout seul chaque semaine. À refaire si le programme reste arrêté plus de 60 jours.
+- `IG_TOKEN` : jeton d'un utilisateur système du portefeuille business FENOURIA, sans expiration, autorisations `instagram_basic` et `instagram_content_publish`, limité au compte @fenouria.
 - `CLAUDE_CODE_OAUTH_TOKEN` : obtenu avec la commande `claude setup-token`. À refaire quand il expire.
 
 ## Fichiers

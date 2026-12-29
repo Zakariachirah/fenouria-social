@@ -16,7 +16,8 @@ class Faux(http.server.BaseHTTPRequestHandler):
         b = json.dumps(d).encode(); self.send_response(code); self.end_headers(); self.wfile.write(b)
     def do_GET(self):
         if 'refresh_access_token' in self.path: return self.rep(dict(access_token='NOUVEAU', expires_in=5184000))
-        if '/me/media' in self.path: return self.rep(dict(data=Faux.publies))
+        if 'assigned_instagram_accounts' in self.path: return self.rep(dict(data=[dict(id='7', username='riad_bleu_azahraa'), dict(id='42', username=Faux.nom)]))
+        if '/media?' in self.path: return self.rep(dict(data=Faux.publies))
         if '/me?' in self.path: return self.rep(dict(username=Faux.nom, user_id='1'))
         self.rep(dict(status_code='FINISHED', permalink='https://www.instagram.com/p/x/'))
     def do_POST(self):
@@ -33,7 +34,7 @@ class Base(unittest.TestCase):
     def setUpClass(cls):
         cls.s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Faux); threading.Thread(target=cls.s.serve_forever, daemon=True).start()
         u = f'http://127.0.0.1:{cls.s.server_port}'
-        cls.p = [mock.patch.object(instagram, 'API', u), mock.patch.object(instagram, 'V', u + '/v'), mock.patch.object(instagram.time, 'sleep')]
+        cls.p = [mock.patch.object(instagram, 'API', u), mock.patch.object(instagram, 'V', u + '/v'), mock.patch.object(instagram, 'FB', u + '/fb'), mock.patch.object(instagram.time, 'sleep')]
         [x.start() for x in cls.p]
     @classmethod
     def tearDownClass(cls): [x.stop() for x in cls.p]; cls.s.shutdown(); cls.s.server_close()
@@ -44,6 +45,14 @@ class Publication(Base):
     def test_carrousel(self):
         mid, lien = instagram.Instagram('J').publier('carrousel', ['https://a/1.jpg', 'https://a/2.jpg', 'https://a/3.jpg'], 'Bonjour', J)
         self.assertEqual(mid, '5'); self.assertEqual(Faux.recu[3][1]['children'], '1,2,3'); self.assertNotIn('caption', Faux.recu[0][1])
+    def test_jeton_unifie(self):
+        """Le jeton d'un portefeuille business vise @fenouria, jamais un autre compte."""
+        ig = instagram.Instagram('EAAx'); self.assertEqual(ig.compte()['username'], 'fenouria')
+        ig.publier('carrousel', ['https://a/1.jpg', 'https://a/2.jpg'], 'Bonjour', J)
+        self.assertTrue(all(c.startswith('/fb/42/') for c, _ in Faux.recu))
+        self.assertEqual(instagram.jeton_actuel('EAAx', '/inexistant', J), 'EAAx')
+        Faux.nom = 'autre'
+        with self.assertRaises(instagram.Erreur): instagram.Instagram('EAAx').compte()
     def test_reel(self):
         instagram.Instagram('J').publier('reel', ['https://a/reel.mp4', 'https://a/c.jpg'], 'Bonjour', J)
         self.assertEqual(Faux.recu[0][1]['media_type'], 'REELS')

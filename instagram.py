@@ -1,7 +1,14 @@
-"""Publication par l'API officielle d'Instagram (Instagram Login)."""
+"""Publication par l'API officielle d'Instagram.
+
+Deux sortes de jetons sont acceptées :
+- « EAA… » : utilisateur système d'un portefeuille business (connexion unifiée), sans expiration ;
+- « IG… » : ancienne connexion Instagram, 60 jours, renouvelé chaque semaine.
+"""
 import base64, datetime as dt, hashlib, json, pathlib, time, urllib.error, urllib.parse, urllib.request
 API = 'https://graph.instagram.com'
 V = API + '/v25.0'
+FB = 'https://graph.facebook.com/v25.0'
+COMPTE = 'fenouria'
 
 
 class Erreur(Exception):
@@ -11,6 +18,9 @@ class Erreur(Exception):
 class Instagram:
     def __init__(self, jeton):
         self.jeton = jeton
+        self.unifie = jeton.startswith('EAA')
+        self.v = FB if self.unifie else V
+        self.moi = 'me'
 
     def appel(self, url, donnees=None):
         q = urllib.request.Request(url, headers={'Authorization': f'Bearer {self.jeton}'}, data=urllib.parse.urlencode(donnees).encode() if donnees is not None else None)
@@ -26,11 +36,20 @@ class Instagram:
             raise Erreur(detail.replace(self.jeton, '***')) from None
 
     def compte(self):
-        return self.appel(f'{V}/me?fields=user_id,username')
+        """Trouve le compte @fenouria parmi ceux que le jeton peut utiliser."""
+        if not self.unifie:
+            return self.appel(f'{self.v}/me?fields=user_id,username')
+        comptes = self.appel(f'{self.v}/me/assigned_instagram_accounts?fields=id,username&limit=100').get('data', [])
+        for c in comptes:
+            if c.get('username') == COMPTE:
+                self.moi = c['id']
+                return c
+        noms = ', '.join('@' + str(c.get('username')) for c in comptes) or 'aucun'
+        raise Erreur(f'@{COMPTE} n’est pas accessible avec ce jeton (comptes visibles : {noms})')
 
     def deja_publie(self, legende, jour):
         """Dernière sécurité contre les doublons : la même légende est-elle déjà en ligne ?"""
-        for m in self.appel(f'{V}/me/media?fields=id,caption,timestamp,permalink&limit=10').get('data', []):
+        for m in self.appel(f'{self.v}/{self.moi}/media?fields=id,caption,timestamp,permalink&limit=10').get('data', []):
             if m.get('timestamp', '')[:10] >= (jour - dt.timedelta(days=1)).isoformat() and (m.get('caption') or '').strip() == legende.strip():
                 return m
         return None
@@ -38,7 +57,7 @@ class Instagram:
     def attendre(self, cid, limite=600):
         fin = time.time() + limite
         while time.time() < fin:
-            s = self.appel(f'{V}/{cid}?fields=status_code,status')
+            s = self.appel(f'{self.v}/{cid}?fields=status_code,status')
             if s.get('status_code') == 'FINISHED':
                 return
             if s.get('status_code') in ('ERROR', 'EXPIRED'):
@@ -47,7 +66,7 @@ class Instagram:
         raise Erreur('Instagram met trop de temps à préparer le fichier')
 
     def preparer(self, fmt, urls, legende):
-        moi = f'{V}/me/media'
+        moi = f'{self.v}/{self.moi}/media'
         if fmt == 'reel':
             c = self.appel(moi, dict(media_type='REELS', video_url=urls[0], cover_url=urls[1], caption=legende, share_to_feed='true'))['id']
         else:
@@ -61,7 +80,7 @@ class Instagram:
     def publier(self, fmt, urls, legende, jour):
         c = self.preparer(fmt, urls, legende)
         try:
-            mid = self.appel(f'{V}/me/media_publish', dict(creation_id=c))['id']
+            mid = self.appel(f'{self.v}/{self.moi}/media_publish', dict(creation_id=c))['id']
         except Exception:
             time.sleep(20)   # la réponse s'est peut-être perdue après la publication
             m = self.deja_publie(legende, jour)
@@ -69,13 +88,13 @@ class Instagram:
                 raise
             mid = m['id']
         try:
-            lien = self.appel(f'{V}/{mid}?fields=permalink').get('permalink')
+            lien = self.appel(f'{self.v}/{mid}?fields=permalink').get('permalink')
         except Exception:
             lien = None
         return mid, lien
 
 
-# Le jeton dure 60 jours. On le renouvelle chaque semaine et on garde la nouvelle version chiffrée
+# L'ancien type de jeton dure 60 jours. On le renouvelle chaque semaine et on garde la nouvelle version chiffrée
 # avec une clé tirée du jeton d'origine, connu seulement des secrets GitHub.
 def _coffre(origine):
     from cryptography.fernet import Fernet
@@ -83,6 +102,8 @@ def _coffre(origine):
 
 
 def jeton_actuel(origine, fichier, jour):
+    if origine.startswith('EAA'):
+        return origine   # utilisateur système : pas d'expiration, rien à renouveler
     fichier = pathlib.Path(fichier); actuel, date = origine, None
     if fichier.exists():
         try:
