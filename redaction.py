@@ -28,7 +28,7 @@ Lecteurs : commerçants, gérants de riads, restaurateurs, artisans, indépendan
 Écris en français simple et juste, avec tous les accents, en vouvoyant. Phrases courtes et concrètes. Un exemple réel de métier vaut mieux qu'une idée générale.
 Interdit : promesse de gain, pourcentage ou chiffre sans source fournie, faux client, faux témoignage, prix, urgence artificielle, emoji, tiret long, tournure « ce n'est pas X, c'est Y », mots « révolutionner », « booster », « incontournable ».
 N'invente ni fonction, ni prix, ni disponibilité d'un outil. Pas de conseil médical, juridique, fiscal ou religieux, pas de politique.
-Hashtags sans le signe # et sans accent. La légende apporte quelque chose de plus que les images et finit par une question ou une action simple."""
+Hashtags sans le signe # et sans accent. La première phrase de la légende se comprend seule, sans avoir vu les images, et donne envie de lire la suite. La légende apporte quelque chose de plus que les images et finit par une question ou une action simple."""
 FORMATS = {
     'carrousel': "Format : carrousel. Le titre de couverture doit donner envie de faire défiler. Genres de diapositive : « idee » (titre + texte), « exemple » (titre + texte dans une bulle, parfait pour montrer une demande à une IA ou un message), « liste » (titre + 3 ou 4 lignes courtes dans « lignes », sans texte). Varie les genres selon le contenu. « figure » illustre la couverture : marque (assemblage de formes), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
     'reel': "Format : reel muet de 20 secondes avec musique. Le titre est l'accroche des 4 premières secondes. Trois scènes de 4 secondes, donc très peu de mots, lisibles d'un coup d'œil. Trois figures différentes : marque (assemblage), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
@@ -121,6 +121,13 @@ def controler(p, fmt, theme, matiere=''):
     return pb
 
 
+def typo(x):
+    """Apostrophes et guillemets français dans tous les textes."""
+    if isinstance(x, str):
+        return re.sub(r'"([^"]+)"', r'« \1 »', x.replace("'", '’'))
+    return [typo(v) for v in x] if isinstance(x, list) else {k: typo(v) for k, v in x.items()} if isinstance(x, dict) else x
+
+
 def ecrire(theme, fmt, jour, historique, reg, tient):
     """Contenu écrit par Claude. `tient(post)` lève une erreur si un texte déborde."""
     faits = (R / 'contenus/faits.md').read_text()
@@ -151,7 +158,7 @@ def ecrire(theme, fmt, jour, historique, reg, tient):
     base = f"{sujet}\n\n{FORMATS[fmt]}\n\nFaits autorisés sur l'agence :\n{faits}\n\nTitres déjà publiés, à ne pas répéter ni paraphraser :\n{recents}"
     retour = ''
     for essai in range(3):
-        p = claude(STYLE, base + retour, SCHEMAS[fmt], m)
+        p = typo(claude(STYLE, base + retour, SCHEMAS[fmt], m))
         p.update(theme=theme, format=fmt)
         if source:
             p['source'] = source
