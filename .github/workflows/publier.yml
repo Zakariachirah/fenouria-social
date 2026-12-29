@@ -1,0 +1,75 @@
+name: Publication du jour
+on:
+  schedule:            # heures GMT, donc heure du Maroc
+    - cron: '43 17 * * *'
+    - cron: '43 19 * * *'   # seconde chance : ne fait rien si la publication est déjà partie
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'essai = fabrique sans publier'
+        type: choice
+        options: [essai, publier]
+        default: essai
+      theme:
+        description: 'Vide = programme de la semaine'
+        type: choice
+        options: ['', web, marketing, ia, video, marque, actu, google, outils, photo, fenouria]
+        default: ''
+      format:
+        description: 'Vide = programme de la semaine'
+        type: choice
+        options: ['', carrousel, reel]
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: publication
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Installer les outils
+        run: |
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg
+          npm install -g --silent @anthropic-ai/claude-code@2.1.358
+          git config user.name 'fenouria-social'
+          git config user.email 'contact@fenouria.com'
+      - name: Tests
+        run: python -m unittest -q tests.test_social
+      - name: Fabriquer et publier
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MODE: ${{ github.event_name == 'schedule' && 'publier' || inputs.mode }}
+          THEME: ${{ inputs.theme }}
+          FORMAT: ${{ inputs.format }}
+        run: |
+          options=()
+          if [ "$MODE" != publier ]; then options+=(--essai); fi
+          if [ -n "$THEME" ]; then options+=(--theme "$THEME"); fi
+          if [ -n "$FORMAT" ]; then options+=(--format "$FORMAT"); fi
+          python publier.py "${options[@]}"
+      - name: Garder une copie
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication
+          path: sortie/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Enregistrer le journal
+        if: always()
+        run: |
+          git add etat
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Journal du $(date -u +%F)"
+          git pull -q --rebase && git push -q

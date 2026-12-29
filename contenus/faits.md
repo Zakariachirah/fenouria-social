@@ -1,0 +1,15 @@
+# Ce que l'on peut affirmer sur FENOURIA (rien d'autre)
+- FENOURIA est une agence web, design et communication à Safi, au Maroc, fondée en 2026 par Zakaria Chirah.
+- Le nom réunit fen (l'art) et houriya (la liberté). Le logo s'écrit avec huit formes dessinées dans la même case.
+- Devise : « Créer libre. Guider juste. »
+- Cinq métiers : marque et design ; sites et logiciels ; IA et automatisation ; photographie ; communication.
+- Méthode : comprendre (échange puis proposition écrite), dessiner (une direction avant de construire), construire (version d'essai suivie au téléphone), transmettre (mise en ligne, prise en main, explications écrites). Rien n'avance sans l'accord du client.
+- Langues : français, anglais, arabe et darija. Les sites peuvent être livrés en français, anglais et arabe.
+- Zakaria a passé dix-huit ans dans le tourisme, dans plus de seize pays, dont douze comme directeur artistique, avant de revenir à Safi, sa ville natale.
+- IA chez FENOURIA : on commence par une seule tâche, on mesure le temps gagné, puis on décide de la suite. Une personne valide tout ce qui engage l'entreprise.
+- Ce que l'agence peut automatiser : réponses à partir des informations du client, messages WhatsApp préparés, lecture de documents (relevés, factures, formulaires), tâches reliées entre outils, formation des équipes à l'IA.
+- Ce que l'agence ne fait pas : inventer des avis, des clients ou des chiffres ; acheter des abonnés ; enfermer un client chez un hébergeur ; vendre un site quand une page suffit.
+- DarFlow (darflow.online) : logiciel Windows de réception pour riads et maisons d'hôtes, développé par le fondateur ; planning, check-in en ligne, paiements ; continue quand Internet coupe.
+- SafiXperience (safixperience.com) : conciergerie locale créée par le fondateur ; le visiteur compose sa journée puis l'envoie sur WhatsApp.
+- Contact : 06 63 54 55 08 (téléphone et WhatsApp), fenouria.com, sur rendez-vous à Safi.
+- Vidéo : au Maroc, la production de films est réglementée. FENOURIA donne des conseils pour filmer soi-même ; si un projet demande un tournage, il passe par une société de production autorisée. Ne jamais écrire que FENOURIA tourne ou produit des vidéos.

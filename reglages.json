@@ -1,0 +1,39 @@
+{
+  "actif": false,
+  "modele": "sonnet",
+  "semaine": {
+    "lundi": "web",
+    "mardi": "marketing",
+    "mercredi": "ia",
+    "jeudi": "video",
+    "vendredi": "marque",
+    "samedi": "actu",
+    "dimanche": [
+      "google",
+      "outils",
+      "photo",
+      "fenouria"
+    ]
+  },
+  "themes": {
+    "web": "Sites web. Pistes : pourquoi avoir un site quand on a déjà Instagram ou Facebook ; ce qu'un client cherche en premier (horaires, prix, lieu, contact) ; une page claire vaut mieux que dix ; site lisible au téléphone ; site lent ; nom de domaine à son nom ; page d'accueil ; réservation ou commande en ligne ; langues du site ; signes qu'un site a vieilli.",
+    "marketing": "Marketing et réseaux sociaux. Pistes : quoi publier quand on n'a pas d'idée ; parler à un seul type de client ; écrire une légende ; répondre aux messages ; répondre à un avis négatif ; calendrier simple ; offre claire ; fidéliser un client ; préparer une fête, une saison ou une ouverture ; mesurer ce qui marche ; erreurs qui font fuir ; WhatsApp Business.",
+    "video": "Vidéo promo de son commerce, filmée soi-même au téléphone. Pistes : plan d'une vidéo de vingt secondes ; les trois premières secondes ; filmer un geste de métier ; lumière du jour ; son propre ; sous-titres ; téléphone stable ; avant et après ; présenter son équipe avec son accord ; idées par métier (café, salon, garage, riad, boutique) ; finir par une action. Donne des conseils pour que le lecteur filme lui-même : ne dis jamais que FENOURIA tourne ou produit des vidéos.",
+    "marque": "Marque, logo et design. Pistes : logo lisible en petit ; pourquoi trois couleurs suffisent ; choisir un nom ; enseigne lisible depuis la rue ; menu clair ; emballage ; carte de visite ; même style partout ; demander ses fichiers sources ; erreurs fréquentes ; quand refaire son logo.",
+    "google": "Être trouvé sur Google dans sa ville. Pistes : fiche d'établissement complète ; horaires exacts ; vraies photos ; demander un avis après l'achat ; répondre aux avis ; se chercher comme un client ; mots que tape vraiment un client ; adresse et téléphone identiques partout ; dire sa ville sur son site.",
+    "outils": "Logiciels, organisation et automatisation. Pistes : quand le cahier ne suffit plus ; tableau partagé ; réponses enregistrées ; prise de rendez-vous ; sauvegarder ses données ; relier ses outils ; mots de passe de l'équipe ; tâches à ne pas automatiser ; questions à poser avant d'acheter un logiciel.",
+    "photo": "Photographier son commerce, ses produits, ses plats ou son lieu avec un téléphone. Pistes : lumière d'une fenêtre ; fond simple ; ranger avant de photographier ; montrer l'échelle ; photo de plat ; photo de chambre ; détails de fabrication ; retouche fidèle ; photos achetées ou vraies photos.",
+    "ia": "Une façon concrète d'utiliser l'IA dans la vie ou le travail, applicable aujourd'hui avec n'importe quel assistant. Ne cite aucune marque d'outil.",
+    "fenouria": "FENOURIA. Prends un seul angle (une manière de travailler, un métier, un projet, une conviction) et rends-le utile au lecteur, sans te vanter."
+  },
+  "actu_age_max_jours": 7,
+  "sources": {
+    "OpenAI": "https://openai.com/news/rss.xml",
+    "Google": "https://blog.google/technology/ai/rss/",
+    "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+    "Mistral AI": "https://mistral.ai/rss.xml",
+    "Meta": "https://about.fb.com/news/feed/",
+    "Hugging Face": "https://huggingface.co/blog/feed.xml",
+    "NVIDIA": "https://blogs.nvidia.com/feed/"
+  }
+}
