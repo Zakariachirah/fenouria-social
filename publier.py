@@ -30,19 +30,19 @@ def fabriquer(theme, fmt, jour, hist, reg, dossier):
         p = redaction.ecrire(theme, fmt, jour, hist, reg, tient)
         p['id'], p['auteur'] = f'claude-{jour}', 'claude'
     except Exception as e:
-        print(f'Rédaction du jour impossible ({e}). On prend la réserve.')
+        print(f'::warning title=Réserve::Rédaction du jour impossible ({e}). On prend la réserve.')
         p = redaction.reserve(theme, fmt, jour, hist); p['auteur'] = 'réserve'
     q = habiller(p, jour)
     return p, (dessin.reel if p['format'] == 'reel' else dessin.carrousel)(q, dossier)
 
 
-def heberger(fichiers):
+def heberger(fichiers, branche='medias'):
     """Dépose les fichiers sur la branche « medias » (un seul commit, remplacé chaque jour) et renvoie leurs adresses."""
     depot = os.environ['GITHUB_REPOSITORY']
     git = lambda *a, **k: subprocess.run(['git', *a], cwd=R, check=True, capture_output=True, text=True, **k).stdout.strip()
     arbre = ''.join(f"100644 blob {git('hash-object', '-w', str(f))}\t{f.name}\n" for f in fichiers)
     sha = git('commit-tree', git('mktree', input=arbre), '-m', 'Fichiers du jour')
-    git('push', '--force', 'origin', f'{sha}:refs/heads/medias')
+    git('push', '--force', 'origin', f'{sha}:refs/heads/{branche}')
     return [(f'https://cdn.jsdelivr.net/gh/{depot}@{sha}/{f.name}' if f.suffix == '.mp4' else f'https://raw.githubusercontent.com/{depot}/{sha}/{f.name}') for f in fichiers]
 
 
@@ -97,6 +97,9 @@ def main():
     (sortie / 'legende.txt').write_text(leg); (sortie / 'contenu.json').write_text(json.dumps(p, ensure_ascii=False, indent=1))
     print(f"{p['format']} / {p['theme']} / {p['auteur']} : {p['titre']}")
     if essai:
+        if os.environ.get('GITHUB_REPOSITORY'):   # aperçu consultable sur la branche « essai »
+            heberger([*fichiers, sortie / 'legende.txt', sortie / 'contenu.json'], 'essai')
+            print(f"::notice title=Essai::{p['format']} / {p['theme']} / {p['auteur']} : {p['titre']}")
         return print('Essai : rien n’a été publié. Les fichiers sont dans « sortie ».')
     m = ig.deja_publie(leg, jour)
     mid, lien = (m['id'], m.get('permalink')) if m else ig.publier(p['format'], heberger(fichiers), leg, jour)

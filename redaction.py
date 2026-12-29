@@ -167,7 +167,7 @@ def ecrire(theme, fmt, jour, historique, reg, tient):
             if v['publiable']:
                 return p
             pb = v['problemes'] or ['refusé à la relecture']
-        print(f'Essai {essai + 1} refusé :', ' ; '.join(pb))
+        print(f"::notice title=Version {essai + 1} refusée::{' ; '.join(pb)}")
         retour = f"\n\nTa version précédente a été refusée. Corrige ces points :\n- " + '\n- '.join(pb) + f"\nVersion refusée :\n{json.dumps(p, ensure_ascii=False)}"
     raise RuntimeError('trois versions refusées')
 
