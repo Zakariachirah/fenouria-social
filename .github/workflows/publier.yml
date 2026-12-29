@@ -1,8 +1,12 @@
 name: Publication du jour
 on:
   schedule:            # heures GMT, donc heure du Maroc
-    - cron: '43 17 * * *'
-    - cron: '43 19 * * *'   # seconde chance : ne fait rien si la publication est déjà partie
+    # GitHub saute parfois un départ : cinq réveils, un seul publie. Les autres s'arrêtent aussitôt.
+    - cron: '11 17 * * *'
+    - cron: '37 17 * * *'
+    - cron: '22 18 * * *'
+    - cron: '9 19 * * *'
+    - cron: '52 19 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -31,6 +35,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # relit le journal à jour : évite un doublon si deux réveils se suivent
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
