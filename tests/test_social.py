@@ -6,6 +6,7 @@ import dessin, instagram, publier, redaction
 J = dt.date(2026, 12, 30)
 BANQUE = json.loads((publier.R / 'contenus/reserve.json').read_text())
 REG = json.loads((publier.R / 'reglages.json').read_text())
+REG['actif'] = True   # les tests ne dépendent pas de la pause
 
 
 class Faux(http.server.BaseHTTPRequestHandler):
