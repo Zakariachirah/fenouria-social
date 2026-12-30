@@ -34,7 +34,7 @@ Le but est de toucher des gens qui ne connaissent pas encore le compte. Le titre
 Hashtags sans le signe # : trois en lettres latines sans accent, deux en arabe avec _ entre les mots. Précis (métier, sujet, ville), pas de hashtag vide de sens. La première phrase de la légende se comprend seule, sans avoir vu les images, et donne envie de lire la suite. La légende apporte quelque chose de plus que les images et finit par une question ou une action simple."""
 FORMATS = {
     'carrousel': "Format : carrousel. Le titre de couverture doit donner envie de faire défiler. Genres de diapositive : « idee » (titre + texte court, une ou deux phrases), « exemple » (titre + texte dans une bulle, parfait pour montrer une demande à une IA ou un message), « liste » (titre + 3 ou 4 lignes de deux à cinq mots dans « lignes » et « lignes_ar », sans texte). Varie les genres selon le contenu. « figure » illustre la couverture : marque (assemblage de formes), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
-    'reel': "Format : reel muet de 20 secondes avec musique. Le titre est l'accroche des 4 premières secondes. Trois scènes de 4 secondes, donc très peu de mots, lisibles d'un coup d'œil. Trois figures différentes : marque (assemblage), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
+    'reel': "Format : reel muet de 20 secondes avec musique. Le titre est l'accroche des 4 premières secondes : huit mots au plus, dans chaque langue. Trois scènes de 4 secondes, donc très peu de mots, lisibles d'un coup d'œil. Trois figures différentes : marque (assemblage), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
 }
 
 

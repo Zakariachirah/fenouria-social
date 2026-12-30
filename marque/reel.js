@@ -9,7 +9,7 @@ const place=(id,W,cy,t0,tout)=>(l,t)=>{const f=FIGURES[id],k=W/f.w,o=f.mods[l];l
   return{x:540+x,y:cy+y,s:o.s*k,r:o.q*Math.PI/2,c:tout&&o.c===INK?tout:o.c}};
 let DEC=0;   // accroche longue : les lettres descendent
 const seed=[[-290,-170,.9,1],[150,-220,-.7,2],[-40,60,.6,3],[330,-10,-1,4],[-310,210,-.8,5],[70,340,1.1,6],[330,280,.7,7],[-210,480,-.6,8]];
-const vrac=(l,t,i)=>{const[a,b,w,n]=seed[i],e=lp(.55,1,back((t+.12)/.45));return{x:540+a*e+Math.sin(n*2+t*1.6)*40,y:1260+DEC+b*e*(DEC?.85:1)+Math.cos(n+t*1.4)*46,s:(190+n%3*34)*e,r:w*(1.2+t*1.3),c:[INK,WHITE,INK,WHITE,INK,INK,WHITE,INK][i]}};
+const vrac=(l,t,i)=>{const[a,b,w,n]=seed[i],e=lp(.55,1,back((t+.12)/.45));return{x:540+a*e+Math.sin(n*2+t*1.6)*40,y:1260+DEC+b*e*(DEC>200?.62:DEC?.8:1)+Math.cos(n+t*1.4)*46,s:(190+n%3*34)*e,r:w*(1.2+t*1.3),c:[INK,WHITE,INK,WHITE,INK,INK,WHITE,INK][i]}};
 const sc=POST.scenes;
 const ET=[[0,vrac,0,0],...sc.map((s,i)=>[4+i*4,place(s.figure,LARGE[s.figure],CY,4+i*4),.025,.55]),[16,place('mot',820,640,16,WHITE),.03,.6]];
 const at=(n,l,t,i)=>{const[s,f,st,d]=ET[n];if(!n)return f(l,t,i);const u=(t-s-i*st)/d;if(u<=0)return at(n-1,l,t,i);const b=f(l,t,i);if(u>=1)return b;const a=at(n-1,l,t,i),k=io(u),kc=cl(u*7),v=i%2?1:-1;
@@ -44,7 +44,7 @@ function draw(t){
     const e2=bg===INK?BLUE:INK;ecrireAr(c[0],y,c[1],e2,u-.12);y+=(c[0].length-1)*c[1]*1.34+d[1]*1.75;ecrireAr(d[0],y,d[1],e2,u-.4,500,1.5)}
   else{ecrire(['fenouria.com'],1010,112,CORAL,u-.5);ecrire(TX[3][0],1120,TX[3][1],WHITE,u-.75,500,98,1.3,.03);ecrireAr(TX[3][2],1120+(TX[3][0].length-1)*TX[3][1]*1.3+110,TX[3][3],BLUE,u-.85,500,1.5)}
 }
-window.pret=(async()=>{await Promise.all(['800 90px SG','500 50px SG','800 90px AL','500 50px AL'].map(f=>document.fonts.load(f,f.endsWith('AL')?'سلام':undefined)));T=ajuster(POST.titre,124,84,800,888,3);TA=ajusterAr(POST.titre_ar,100,68,800,888,3);DEC=T[0].length+TA[0].length>4?70:0;
+window.pret=(async()=>{await Promise.all(['800 90px SG','500 50px SG','800 90px AL','500 50px AL'].map(f=>document.fonts.load(f,f.endsWith('AL')?'سلام':undefined)));T=ajuster(POST.titre,124,84,800,888,3);TA=ajusterAr(POST.titre_ar,100,68,800,888,3);DEC=[0,0,0,0,0,130,250][T[0].length+TA[0].length]||0;
   // Les quatre textes d'une scène grandissent ensemble tant qu'ils restent au-dessus de la figure.
   const hauteur=([a,b,c,d])=>a[0].length*a[1]*1.04+b[0].length*b[1]*1.26+c[0].length*c[1]*1.34+d[0].length*d[1]*1.5+190;
   TX=sc.map(s=>{for(let k=1.3;;k-=.05){const n=erreurs.length,r=[ajuster(s.titre,96*k,60,800,888,2),ajuster(s.texte,52*k,40,500,880,2),ajusterAr(s.titre_ar,84*k,54,800,888,2),ajusterAr(s.texte_ar,48*k,36,500,880,2)];if(erreurs.length>n)return r;if(hauteur(r)<=760)return r;if(k<.75){erreurs.push(s.titre);return r}}});
