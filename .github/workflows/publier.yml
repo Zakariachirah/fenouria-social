@@ -1,12 +1,9 @@
 name: Publication du jour
 on:
+  # GitHub démarre souvent avec des heures de retard. On frappe donc à la porte chaque heure :
+  # un départ trop tôt s'arrête, un départ entre 15 h et 18 h attend 18 h, après 21 h 30 on ne publie plus.
   schedule:            # heures GMT, donc heure du Maroc
-    # GitHub saute parfois un départ : cinq réveils, un seul publie. Les autres s'arrêtent aussitôt.
-    - cron: '11 17 * * *'
-    - cron: '37 17 * * *'
-    - cron: '22 18 * * *'
-    - cron: '9 19 * * *'
-    - cron: '52 19 * * *'
+    - cron: '13 7-19 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -32,16 +29,28 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 240
     steps:
+      - name: Attendre 18 h
+        id: heure
+        run: |
+          echo "ok=oui" >> "$GITHUB_OUTPUT"
+          [ "$GITHUB_EVENT_NAME" = schedule ] || exit 0
+          m=$((10#$(date -u +%H) * 60 + 10#$(date -u +%M)))
+          fait=$(curl -sf "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/etat/journal.json?$RANDOM" | grep -c "\"date\": \"$(date -u +%F)\"" || true)
+          if [ "${fait:-0}" -gt 0 ] || [ $m -lt 895 ] || [ $m -gt 1290 ]; then echo "ok=non" >> "$GITHUB_OUTPUT"; echo "Rien à faire maintenant."; exit 0; fi
+          if [ $m -lt 1075 ]; then sleep $(((1075 - m) * 60)); fi
       - uses: actions/checkout@v5
+        if: steps.heure.outputs.ok == 'oui'
         with:
           ref: main   # relit le journal à jour : évite un doublon si deux réveils se suivent
       - uses: actions/setup-python@v6
+        if: steps.heure.outputs.ok == 'oui'
         with:
           python-version: '3.12'
           cache: pip
       - name: Installer les outils
+        if: steps.heure.outputs.ok == 'oui'
         run: |
           pip install -q -r requirements.txt
           python -m playwright install --with-deps chromium
@@ -50,8 +59,10 @@ jobs:
           git config user.name 'fenouria-social'
           git config user.email 'contact@fenouria.com'
       - name: Tests
+        if: steps.heure.outputs.ok == 'oui'
         run: python -m unittest -q tests.test_social
       - name: Fabriquer et publier
+        if: steps.heure.outputs.ok == 'oui'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -65,7 +76,7 @@ jobs:
           if [ -n "$FORMAT" ]; then options+=(--format "$FORMAT"); fi
           python publier.py "${options[@]}"
       - name: Garder une copie
-        if: always()
+        if: always() && steps.heure.outputs.ok == 'oui'
         uses: actions/upload-artifact@v6
         with:
           name: publication
@@ -73,7 +84,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Enregistrer le journal
-        if: always()
+        if: always() && steps.heure.outputs.ok == 'oui'
         run: |
           git add etat
           git diff --cached --quiet && exit 0

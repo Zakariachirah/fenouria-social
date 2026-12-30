@@ -12,13 +12,14 @@ def objet(**p):
     return {'type': 'object', 'properties': p, 'required': list(p), 'additionalProperties': False}
 
 
-COMMUN = dict(titre=txt(52), fin=txt(60), legende=txt(900), hashtags={'type': 'array', 'items': txt(24), 'minItems': 3, 'maxItems': 3})
+COMMUN = dict(titre=txt(48), titre_ar=txt(48), fin=txt(55), fin_ar=txt(55), legende=txt(600), legende_ar=txt(600),
+              hashtags={'type': 'array', 'items': txt(24), 'minItems': 3, 'maxItems': 3}, hashtags_ar={'type': 'array', 'items': txt(24), 'minItems': 2, 'maxItems': 2})
+LIGNES = {'type': 'array', 'items': txt(38), 'minItems': 3, 'maxItems': 4}
 SCHEMAS = {
     'carrousel': objet(figure={'enum': FIGURES}, diapos={'type': 'array', 'minItems': 3, 'maxItems': 5, 'items': {
-        'type': 'object', 'additionalProperties': False, 'required': ['genre', 'titre'], 'properties': {
-            'genre': {'enum': ['idee', 'exemple', 'liste']}, 'titre': txt(40), 'texte': txt(190),
-            'lignes': {'type': 'array', 'items': txt(60), 'minItems': 3, 'maxItems': 4}}}}, **COMMUN),
-    'reel': objet(scenes={'type': 'array', 'minItems': 3, 'maxItems': 3, 'items': objet(titre=txt(34), texte=txt(62), figure={'enum': FIGURES})}, **COMMUN),
+        'type': 'object', 'additionalProperties': False, 'required': ['genre', 'titre', 'titre_ar'], 'properties': {
+            'genre': {'enum': ['idee', 'exemple', 'liste']}, 'titre': txt(38), 'titre_ar': txt(38), 'texte': txt(130), 'texte_ar': txt(130), 'lignes': LIGNES, 'lignes_ar': LIGNES}}}, **COMMUN),
+    'reel': objet(scenes={'type': 'array', 'minItems': 3, 'maxItems': 3, 'items': objet(titre=txt(28), titre_ar=txt(28), texte=txt(46), texte_ar=txt(46), figure={'enum': FIGURES})}, **COMMUN),
 }
 AVIS = objet(publiable={'type': 'boolean'}, problemes={'type': 'array', 'items': {'type': 'string'}})
 CHOIX = objet(numero={'type': 'integer'}, raison={'type': 'string'})
@@ -28,9 +29,11 @@ Lecteurs : commerçants, gérants de riads, restaurateurs, artisans, indépendan
 Écris en français simple et juste, avec tous les accents, en vouvoyant. Phrases courtes et concrètes. Un exemple réel de métier vaut mieux qu'une idée générale.
 Interdit : promesse de gain, pourcentage ou chiffre sans source fournie, faux client, faux témoignage, prix, urgence artificielle, emoji, tiret long, tournure « ce n'est pas X, c'est Y », mots « révolutionner », « booster », « incontournable ».
 N'invente ni fonction, ni prix, ni disponibilité d'un outil. Pas de conseil médical, juridique, fiscal ou religieux, pas de politique.
-Hashtags sans le signe # et sans accent. La première phrase de la légende se comprend seule, sans avoir vu les images, et donne envie de lire la suite. La légende apporte quelque chose de plus que les images et finit par une question ou une action simple."""
+Tout est publié en français ET en arabe, sur les images comme dans la légende : chaque champ a son jumeau « _ar ». L'arabe est un arabe standard simple, celui qu'un commerçant marocain lit sans effort (زبون pour client, غوغل, واتساب, إنستغرام), sans voyelles, avec les chiffres 1 2 3. Il dit la même chose que le français, avec un ton naturel, pas mot à mot, et il est aussi court. Les listes ont le même nombre de lignes dans les deux langues.
+Le but est de toucher des gens qui ne connaissent pas encore le compte. Le titre nomme un problème ou une curiosité que le lecteur reconnaît en deux secondes, jamais FENOURIA (sauf sujet FENOURIA). Le contenu doit être assez utile pour qu'on l'envoie à quelqu'un : pense à une personne précise (« un ami qui ouvre un café ») et, une fois sur deux, invite à le lui envoyer ou à l'enregistrer.
+Hashtags sans le signe # : trois en lettres latines sans accent, deux en arabe avec _ entre les mots. Précis (métier, sujet, ville), pas de hashtag vide de sens. La première phrase de la légende se comprend seule, sans avoir vu les images, et donne envie de lire la suite. La légende apporte quelque chose de plus que les images et finit par une question ou une action simple."""
 FORMATS = {
-    'carrousel': "Format : carrousel. Le titre de couverture doit donner envie de faire défiler. Genres de diapositive : « idee » (titre + texte), « exemple » (titre + texte dans une bulle, parfait pour montrer une demande à une IA ou un message), « liste » (titre + 3 ou 4 lignes courtes dans « lignes », sans texte). Varie les genres selon le contenu. « figure » illustre la couverture : marque (assemblage de formes), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
+    'carrousel': "Format : carrousel. Le titre de couverture doit donner envie de faire défiler. Genres de diapositive : « idee » (titre + texte court, une ou deux phrases), « exemple » (titre + texte dans une bulle, parfait pour montrer une demande à une IA ou un message), « liste » (titre + 3 ou 4 lignes de deux à cinq mots dans « lignes » et « lignes_ar », sans texte). Varie les genres selon le contenu. « figure » illustre la couverture : marque (assemblage de formes), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
     'reel': "Format : reel muet de 20 secondes avec musique. Le titre est l'accroche des 4 premières secondes. Trois scènes de 4 secondes, donc très peu de mots, lisibles d'un coup d'œil. Trois figures différentes : marque (assemblage), web (fenêtre de site), ia (réseau relié), image (appareil photo), com (deux bulles).",
 }
 
@@ -96,13 +99,13 @@ def nombres(s):
 def controler(p, fmt, theme, matiere=''):
     """Contrôles automatiques. Renvoie la liste des problèmes."""
     pb = []
-    tout = json.dumps({k: p[k] for k in p if k not in ('hashtags', 'source')}, ensure_ascii=False)
-    for m in ('—', '–', '100 %', '100%', 'révolution', 'garanti', 'incontournable', 'booste', 'http://', 'https://'):
+    tout = json.dumps({k: p[k] for k in p if k not in ('hashtags', 'hashtags_ar', 'source')}, ensure_ascii=False)
+    for m in ('—', '–', '100 %', '100%', 'révolution', 'ثورة', 'garanti', 'مضمون', 'incontournable', 'booste', 'http://', 'https://'):
         if m in tout.lower():
             pb.append(f'à retirer : « {m} »')
     if re.search(r'[\U0001F000-\U0001FAFF\u2600-\u27BF]', tout):
         pb.append('emoji à retirer')
-    if re.search(r'\d[\d\s]*\s?(dh|mad|dirhams|€|euros|\$|dollars)\b', tout, re.I):
+    if re.search(r'\d[\d\s]*\s?(dh|mad|dirhams|درهم|دراهم|€|euros|\$|dollars)\b', tout, re.I):
         pb.append('prix à retirer')
     if theme in ('fenouria', 'actu', 'web', 'marketing', 'google'):
         inconnus = nombres(tout) - nombres(matiere) - {'2', '3', '4', '5', '10', '20', '30'}
@@ -116,8 +119,28 @@ def controler(p, fmt, theme, matiere=''):
                 pb.append(f'la diapositive « {d["titre"]} » doit avoir un texte')
     elif len({s['figure'] for s in p['scenes']}) < 3:
         pb.append('les trois scènes doivent avoir trois figures différentes')
+    blocs = [p] + (p.get('diapos') or p.get('scenes') or [])
+    for d in blocs:
+        for k in ('titre', 'texte', 'lignes', 'fin', 'legende'):
+            fr, ar = d.get(k), d.get(k + '_ar')
+            if not fr:
+                continue
+            if not ar:
+                pb.append(f'arabe manquant : « {k} » de « {d["titre"]} »'); continue
+            if k == 'lignes' and len(fr) != len(ar):
+                pb.append(f'« {d["titre"]} » : pas le même nombre de lignes en arabe')
+            for x in ([ar] if isinstance(ar, str) else ar):
+                lettres = [c for c in x if c.isalpha()]
+                if not lettres or sum('\u0600' <= c <= '\u06ff' for c in lettres) < .5 * len(lettres):
+                    pb.append(f'ce texte doit être en arabe : « {x[:40]} »')
+            if re.search('[\u0600-\u06ff]', fr if isinstance(fr, str) else ' '.join(fr)):
+                pb.append(f'arabe dans un champ français : « {k} »')
+    if re.search('[\u0660-\u0669\u06f0-\u06f9]', tout):
+        pb.append('en arabe, écrire les chiffres 1 2 3')
     if any(not re.fullmatch(r'[A-Za-z0-9]+', h) for h in p['hashtags']):
         pb.append('hashtags : lettres sans accent et chiffres seulement')
+    if any(not re.fullmatch('[\u0621-\u064a_]+', h) for h in p.get('hashtags_ar', [])):
+        pb.append('hashtags_ar : lettres arabes et _ seulement')
     return pb
 
 
@@ -169,7 +192,7 @@ def ecrire(theme, fmt, jour, historique, reg, tient):
             except Exception as e:
                 pb = [f'texte trop long pour la mise en page : {e}']
         if not pb:
-            v = claude("Tu relis des publications avant mise en ligne. Tu es exigeant sur l'exactitude, pas sur le goût. Refuse si une affirmation n'est pas soutenue par la matière fournie (pour l'agence ou l'actualité), si un conseil est faux ou risqué, s'il y a une faute de français, ou une promesse exagérée. Un conseil général de bon sens (web, marketing, vidéo, photo, design, organisation, IA) est accepté.",
+            v = claude("Tu relis des publications avant mise en ligne. Tu es exigeant sur l'exactitude, pas sur le goût. Refuse si une affirmation n'est pas soutenue par la matière fournie (pour l'agence ou l'actualité), si un conseil est faux ou risqué, s'il y a une faute de français ou d'arabe, si l'arabe ne dit pas la même chose que le français ou sonne comme une traduction mot à mot, ou s'il y a une promesse exagérée. Un conseil général de bon sens (web, marketing, vidéo, photo, design, organisation, IA) est accepté.",
                        f"<matiere>\n{matiere}\n</matiere>\n<publication>\n{json.dumps(p, ensure_ascii=False)}\n</publication>", AVIS, m)
             if v['publiable']:
                 return p
@@ -191,7 +214,8 @@ def reserve(theme, fmt, jour, historique, delai=30):
 
 
 def legende(p):
-    t = p['legende'].strip()
+    # Français puis arabe, séparés par une ligne. Cinq hashtags au plus : la limite d'Instagram.
+    t = p['legende'].strip() + '\n\n・\n\n' + p['legende_ar'].strip()
     if p.get('source'):
         t += f"\n\nSource : {p['source']['nom']}, {p['source']['date_fr']}"
-    return t + '\n\n' + ' '.join('#' + h for h in p['hashtags'])
+    return t + '\n\n' + ' '.join('#' + h for h in (p['hashtags'] + p.get('hashtags_ar', []))[:5])

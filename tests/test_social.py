@@ -114,6 +114,11 @@ class Contenu(unittest.TestCase):
         rep = iter([mauvais, bon, dict(publiable=True, problemes=[])])
         with mock.patch.object(redaction, 'claude', lambda *a: copy.deepcopy(next(rep))):
             self.assertEqual(redaction.ecrire('ia', 'carrousel', J, [], REG, lambda p: None)['titre'], bon['titre'])
+    def test_deux_langues(self):
+        p = copy.deepcopy(BANQUE[0]); self.assertEqual(redaction.controler(p, 'carrousel', 'ia'), [])
+        self.assertIn(p['legende_ar'], redaction.legende(p)); self.assertEqual(redaction.legende(p).count('#'), 5)
+        p['diapos'][0].pop('texte_ar'); p['titre_ar'] = 'Bonjour'; p['diapos'][1]['lignes_ar'].pop()
+        self.assertEqual(len(redaction.controler(p, 'carrousel', 'ia')), 3)
     def test_actu(self):
         a = [dict(nom='OpenAI', url='https://openai.com/x', date='2026-12-29', titre='T', resume='R' * 300)]
         bon = {k: v for k, v in BANQUE[0].items() if k not in ('id', 'theme', 'format')}
@@ -133,7 +138,7 @@ class Rendu(unittest.TestCase):
                 q = publier.habiller(p, J)
                 with self.subTest(p['id']): dessin.reel(q, d, controle=True) if p['format'] == 'reel' else dessin.carrousel(q, d)
     def test_texte_trop_long(self):
-        p = copy.deepcopy(BANQUE[0]); p['diapos'][0]['texte'] = 'mot ' * 200
+        p = copy.deepcopy(BANQUE[0]); p['diapos'][0]['texte'] = 'mot ' * 300
         with tempfile.TemporaryDirectory() as d, self.assertRaises(dessin.NeTientPas): dessin.carrousel(publier.habiller(p, J), d)
 
 

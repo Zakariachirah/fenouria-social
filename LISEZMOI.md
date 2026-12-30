@@ -1,5 +1,5 @@
 # FENOURIA, publication automatique
-Chaque jour vers 18 h (heure du Maroc), GitHub lance ce programme : Claude choisit une idée, écrit, met en page, relit, puis la publication part sur @fenouria.
+Chaque jour vers 18 h (heure du Maroc), GitHub lance ce programme : Claude choisit une idée, écrit, met en page, relit, puis la publication part sur @fenouria. Tout est en français et en arabe, sur les images comme dans la légende.
 
 | Jour | Sujet |
 |---|---|
@@ -16,7 +16,7 @@ Un jour carrousel, un jour reel : chaque sujet change de format d'une semaine à
 ## Au quotidien
 - **Arrêter :** dans `reglages.json`, remplacer `"actif": true` par `"actif": false`. Remettre `true` pour reprendre.
 - **Essayer sans publier :** onglet *Actions* → *Publication du jour* → *Run workflow* → mode `essai`. Le résultat est à télécharger en bas de la page.
-- **Changer le programme :** `reglages.json`. L'heure se change dans `.github/workflows/publier.yml`.
+- **Changer le programme :** `reglages.json`. L'heure se change dans (étape « Attendre 18 h » : 1075 minutes après minuit, soit 17 h 55) `.github/workflows/publier.yml`.
 - **Corriger ce que Claude peut dire de l'agence :** `contenus/faits.md`.
 - **Voir ce qui est parti :** `etat/journal.json`.
 
@@ -35,4 +35,4 @@ Un jour carrousel, un jour reel : chaque sujet change de format d'une semaine à
 ## Fichiers
 `publier.py` programme du jour · `redaction.py` écriture et contrôles · `dessin.py` images et vidéo · `instagram.py` publication · `marque/` charte · `audio/` musiques · `tests/` contrôles automatiques.
 
-Musiques composées à partir d'instruments du domaine public (VSCO 2 CE et Sonic Pi, CC0). Police Schibsted Grotesk (OFL).
+Musiques composées à partir d'instruments du domaine public (VSCO 2 CE et Sonic Pi, CC0). Polices Schibsted Grotesk et Alexandria (OFL).

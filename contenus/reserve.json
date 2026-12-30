@@ -1,24 +1,1031 @@
 [
-{"id": "ia-premiere-tache", "theme": "ia", "format": "carrousel", "titre": "Par où commencer avec l’IA ?", "figure": "ia", "diapos": [{"genre": "idee", "titre": "Choisissez une seule tâche.", "texte": "Celle que vous refaites chaque semaine et qui vous ennuie. Pas dix à la fois."}, {"genre": "liste", "titre": "De bonnes candidates", "lignes": ["Répondre toujours à la même question", "Résumer un long document", "Préparer le texte d’une annonce"]}, {"genre": "idee", "titre": "Relisez avant d’envoyer.", "texte": "L’IA peut se tromper avec assurance. La décision et la signature restent les vôtres."}], "fin": "Quelle tâche vous prend trop de temps ?", "legende": "On ne « passe pas à l’IA » en un jour. On commence par une tâche, une seule, et on regarde si elle fait vraiment gagner du temps.\n\nÉcrivez la vôtre en commentaire.", "hashtags": ["IA", "Productivite", "Safi"]},
-{"id": "ia-bonne-demande", "theme": "ia", "format": "carrousel", "titre": "Une bonne demande change tout.", "figure": "com", "diapos": [{"genre": "exemple", "titre": "Trop vague", "texte": "« Écris un message pour mon restaurant. »"}, {"genre": "exemple", "titre": "Beaucoup mieux", "texte": "« Écris un message WhatsApp de trois lignes, poli et chaleureux, pour confirmer une réservation de quatre personnes samedi à 20 h. »"}, {"genre": "liste", "titre": "Dites toujours", "lignes": ["À qui vous parlez", "Ce que vous voulez obtenir", "La longueur et le ton"]}], "fin": "Enregistrez ce modèle pour demain.", "legende": "L’IA ne lit pas dans vos pensées. Donnez-lui le contexte, le but, la longueur et le ton : la réponse n’a plus rien à voir.\n\nEssayez avec votre prochain message.", "hashtags": ["IA", "Astuce", "Safi"]},
-{"id": "ia-ne-pas-donner", "theme": "ia", "format": "carrousel", "titre": "Ce qu’on ne donne pas à une IA", "figure": "image", "diapos": [{"genre": "liste", "titre": "Gardez pour vous", "lignes": ["Mots de passe et codes reçus", "Numéros de carte et de compte", "Papiers d’identité de vos clients"]}, {"genre": "idee", "titre": "Remplacez les vrais noms.", "texte": "« Client A » suffit pour obtenir un bon texte. Remettez le nom vous-même à la fin."}, {"genre": "idee", "titre": "Regardez les réglages.", "texte": "Beaucoup d’outils permettent de choisir si vos échanges servent à les améliorer."}], "fin": "Envoyez-le à un collègue pressé.", "legende": "Utiliser l’IA au travail, oui. Y coller les papiers de ses clients, non.\n\nTrois réflexes simples à garder, et à partager avec votre équipe.", "hashtags": ["IA", "Securite", "Entreprise"]},
-{"id": "ia-reel-trois-usages", "theme": "ia", "format": "reel", "titre": "Trois façons d’utiliser l’IA dès ce soir", "scenes": [{"titre": "Résumer un long texte", "texte": "Collez-le et demandez cinq lignes.", "figure": "web"}, {"titre": "Traduire un message", "texte": "Précisez le ton : amical ou professionnel.", "figure": "com"}, {"titre": "Préparer une réunion", "texte": "Demandez les questions qu’on va vous poser.", "figure": "ia"}], "fin": "Relisez toujours avant d’envoyer.", "legende": "Pas besoin d’être informaticien. Trois usages simples, à essayer ce soir avec l’assistant de votre choix.\n\nLequel testez-vous en premier ?", "hashtags": ["IA", "Astuce", "Safi"]},
-{"id": "ia-reel-verifier", "theme": "ia", "format": "reel", "titre": "L’IA se trompe. Voici comment le voir.", "scenes": [{"titre": "Demandez la source", "texte": "Puis ouvrez-la vous-même.", "figure": "web"}, {"titre": "Vérifiez les chiffres", "texte": "Dates, prix et noms en premier.", "figure": "marque"}, {"titre": "Reposez la question", "texte": "Deux réponses différentes ? Cherchez ailleurs.", "figure": "com"}], "fin": "L’outil propose, vous décidez.", "legende": "Une IA peut écrire une erreur avec beaucoup d’assurance. Trois réflexes pour ne pas vous faire avoir.\n\nEnregistrez pour la prochaine fois.", "hashtags": ["IA", "Conseil", "Maroc"]},
-{"id": "ia-reel-petit-commerce", "theme": "ia", "format": "reel", "titre": "Un petit commerce peut utiliser l’IA.", "scenes": [{"titre": "Décrire un produit", "texte": "Donnez la matière, la taille et l’usage.", "figure": "image"}, {"titre": "Répondre aux avis", "texte": "Un brouillon poli, que vous corrigez.", "figure": "com"}, {"titre": "Trier ses idées", "texte": "Dictez en vrac, demandez une liste.", "figure": "ia"}], "fin": "Une tâche à la fois.", "legende": "Pas besoin d’une grande équipe. Un téléphone, une tâche précise et une relecture : c’est suffisant pour commencer.\n\nVous tenez quel commerce ?", "hashtags": ["IA", "Commerce", "Safi"]},
-{"id": "fen-methode", "theme": "fenouria", "format": "carrousel", "titre": "Votre projet avance avec vous.", "figure": "web", "diapos": [{"genre": "idee", "titre": "D’abord, on écoute.", "texte": "Un échange sur WhatsApp ou à Safi, puis une proposition écrite."}, {"genre": "idee", "titre": "Ensuite, on montre.", "texte": "Vous voyez une direction avant que tout soit construit."}, {"genre": "liste", "titre": "À la fin, vous recevez", "lignes": ["La mise en ligne", "Une prise en main avec votre équipe", "Des explications écrites"]}], "fin": "Racontez votre idée en deux phrases.", "legende": "Rien n’avance sans votre accord. C’est la règle la plus simple de FENOURIA, et la plus utile.\n\nÉcrivez-nous sur WhatsApp : 06 63 54 55 08", "hashtags": ["AgenceWeb", "Safi", "Maroc"]},
-{"id": "fen-refus", "theme": "fenouria", "format": "carrousel", "titre": "Ce qu’on refuse de faire", "figure": "marque", "diapos": [{"genre": "idee", "titre": "Inventer des avis.", "texte": "Ni faux clients, ni faux chiffres. Un vrai avis vaut mieux que cent inventés."}, {"genre": "idee", "titre": "Acheter des abonnés.", "texte": "Ils ne réservent pas, n’achètent pas et ne reviennent pas."}, {"genre": "idee", "titre": "Vendre trop grand.", "texte": "Quand une page suffit, on ne vend pas un site."}], "fin": "Créer libre. Guider juste.", "legende": "On vous dit ce qui est utile, ce qui peut attendre et ce qui ne servirait à rien. Même quand cela réduit le devis.", "hashtags": ["Agence", "Safi", "Design"]},
-{"id": "fen-reel-metiers", "theme": "fenouria", "format": "reel", "titre": "Une idée. Une seule équipe.", "scenes": [{"titre": "On dessine votre marque", "texte": "Un signe reconnaissable, partout.", "figure": "marque"}, {"titre": "On construit vos outils", "texte": "Sites et logiciels, en trois langues.", "figure": "web"}, {"titre": "On montre votre travail", "texte": "Des photos vraies, une parole régulière.", "figure": "image"}], "fin": "Agence web, design, IA et photo à Safi", "legende": "Un logo, un site, un logiciel et des photos se répondent mieux quand la même équipe les pense ensemble.\n\nParlez-nous de votre projet : 06 63 54 55 08", "hashtags": ["AgenceWeb", "Safi", "Design"]},
-{"id": "fen-reel-automatiser", "theme": "fenouria", "format": "reel", "titre": "Vous recopiez encore à la main ?", "scenes": [{"titre": "On repère la tâche", "texte": "Celle qui se répète chaque jour.", "figure": "marque"}, {"titre": "On relie vos outils", "texte": "Messages, documents, tableaux.", "figure": "ia"}, {"titre": "Vous validez", "texte": "Une personne garde la décision.", "figure": "com"}], "fin": "Moins de copier-coller, plus de métier", "legende": "Factures, relevés, réservations, réponses toujours identiques : les tâches qui se répètent partent dans la machine. Les décisions restent chez vous.\n\nLaquelle vous pèse le plus ?", "hashtags": ["Automatisation", "IA", "Safi"]},
-{"id": "web-pourquoi", "theme": "web", "format": "carrousel", "titre": "Instagram ne remplace pas un site.", "figure": "web", "diapos": [{"genre": "idee", "titre": "Le client pressé cherche vite.", "texte": "Horaires, lieu, prix, téléphone : sur un site, tout tient sur une page."}, {"genre": "idee", "titre": "Votre adresse vous appartient.", "texte": "Un compte peut être bloqué ou piraté. Un nom de domaine renouvelé à votre nom reste à vous."}, {"genre": "liste", "titre": "Un site travaille aussi pour", "lignes": ["Ceux qui n’ont pas Instagram", "Ceux qui cherchent sur Google", "Ceux qui comparent le soir"]}], "fin": "Vos clients vous trouvent où ?", "legende": "Les réseaux font connaître. Le site répond aux questions et prend la demande, même quand vous êtes occupé. Les deux travaillent mieux ensemble.\n\nEt vous, où vos clients vous trouvent-ils ?", "hashtags": ["SiteWeb", "Commerce", "Safi"]},
-{"id": "web-reel-telephone", "theme": "web", "format": "reel", "titre": "Ouvrez votre site sur un téléphone.", "scenes": [{"titre": "On lit sans zoomer ?", "texte": "Sinon, le texte est trop petit.", "figure": "web"}, {"titre": "On appelle en un geste ?", "texte": "Le numéro doit s’ouvrir tout seul.", "figure": "com"}, {"titre": "On comprend vite ?", "texte": "Ce que vous faites, et où.", "figure": "marque"}], "fin": "Faites le test maintenant.", "legende": "Vos clients regardent souvent votre site debout, dans la rue, avec une seule main. Prenez votre téléphone et répondez honnêtement à ces trois questions.\n\nCombien de oui ?", "hashtags": ["SiteWeb", "Conseil", "Maroc"]},
-{"id": "mkt-idees", "theme": "marketing", "format": "carrousel", "titre": "Pas d’idée de publication ?", "figure": "com", "diapos": [{"genre": "idee", "titre": "Montrez un geste.", "texte": "Une pâte qu’on étale, un moteur qu’on ouvre, un tissu qu’on coupe."}, {"genre": "idee", "titre": "Répondez à une question.", "texte": "Celle que les clients vous posent toutes les semaines."}, {"genre": "liste", "titre": "Et aussi", "lignes": ["Un produit et son histoire", "Une erreur que l’on évite", "Ce qui change cette saison"]}], "fin": "Choisissez-en une pour demain.", "legende": "Vous avez déjà la matière : c’est votre journée de travail. Ce qui vous semble banal intéresse ceux qui ne connaissent pas votre métier.\n\nQuel est le vôtre ?", "hashtags": ["Marketing", "Commerce", "Safi"]},
-{"id": "mkt-reel-avis", "theme": "marketing", "format": "reel", "titre": "Un avis négatif ? Respirez.", "scenes": [{"titre": "Remerciez", "texte": "Même si c’est difficile.", "figure": "com"}, {"titre": "Restez précis", "texte": "Expliquez les faits, sans attaquer.", "figure": "marque"}, {"titre": "Proposez une suite", "texte": "Un appel, un message, une solution.", "figure": "ia"}], "fin": "Les futurs clients lisent aussi votre réponse.", "legende": "On ne répond pas seulement à la personne qui se plaint. On répond à toutes celles qui liront plus tard.\n\nEnregistrez ces trois étapes.", "hashtags": ["Marketing", "AvisClients", "Conseil"]},
-{"id": "video-vingt-secondes", "theme": "video", "format": "carrousel", "titre": "Votre vidéo promo en 20 secondes", "figure": "image", "diapos": [{"genre": "idee", "titre": "Commencez par le geste.", "texte": "Pas par le logo. Montrez tout de suite ce que vous faites de plus beau."}, {"genre": "liste", "titre": "Puis trois plans", "lignes": ["Le lieu, vu de l’entrée", "Les mains au travail", "Le résultat, de près"]}, {"genre": "idee", "titre": "Finissez par une action.", "texte": "Où venir, à quelle heure, comment réserver. Une seule demande."}], "fin": "Filmez-la avec votre téléphone.", "legende": "Pas besoin de matériel compliqué pour une première vidéo de votre commerce. Un téléphone, la lumière du jour et ce plan simple suffisent.\n\nPour quel métier voulez-vous des idées ?", "hashtags": ["Video", "Commerce", "Astuce"]},
-{"id": "video-reel-qualite", "theme": "video", "format": "reel", "titre": "Des vidéos plus nettes, sans matériel.", "scenes": [{"titre": "Nettoyez l’objectif", "texte": "Un coin de tissu doux suffit.", "figure": "image"}, {"titre": "Posez le téléphone", "texte": "Une étagère, un verre, un livre.", "figure": "web"}, {"titre": "Tournez-vous vers la fenêtre", "texte": "La lumière devant, jamais derrière.", "figure": "marque"}], "fin": "Testez sur votre prochaine vidéo.", "legende": "Avant d’acheter du matériel, essayez ces trois réflexes gratuits. La différence se voit tout de suite.\n\nVous filmez quoi cette semaine ?", "hashtags": ["Video", "Astuce", "Reels"]},
-{"id": "marque-logo-test", "theme": "marque", "format": "carrousel", "titre": "Votre logo passe-t-il le test ?", "figure": "marque", "diapos": [{"genre": "idee", "titre": "Réduisez-le.", "texte": "À la taille d’un ongle, on doit encore le reconnaître."}, {"genre": "idee", "titre": "Enlevez la couleur.", "texte": "En noir sur blanc, il doit tenir debout. Pensez au tampon et à la facture."}, {"genre": "idee", "titre": "Reculez de dix pas.", "texte": "Depuis le trottoir d’en face, l’enseigne se lit-elle encore ?"}], "fin": "Alors, combien de tests réussis ?", "legende": "Un logo ne vit pas seulement sur un écran. Il passe sur une enseigne, une facture, un sac, une petite photo de profil.\n\nFaites les trois tests et dites-nous le résultat.", "hashtags": ["Logo", "Design", "Safi"]},
-{"id": "marque-reel-coherence", "theme": "marque", "format": "reel", "titre": "Trop de styles, on ne vous reconnaît plus.", "scenes": [{"titre": "Trois couleurs", "texte": "Toujours les mêmes, partout.", "figure": "marque"}, {"titre": "Deux écritures", "texte": "Une pour les titres, une pour lire.", "figure": "web"}, {"titre": "Un seul ton", "texte": "Simple, chaleureux ou direct. Choisissez.", "figure": "com"}], "fin": "La répétition crée la mémoire.", "legende": "Enseigne, menu, publications, factures : quand tout se ressemble, on vous reconnaît avant même de lire votre nom.\n\nVotre marque tient en combien de couleurs ?", "hashtags": ["Marque", "Design", "Commerce"]},
-{"id": "google-fiche", "theme": "google", "format": "carrousel", "titre": "On vous cherche. On vous trouve ?", "figure": "web", "diapos": [{"genre": "liste", "titre": "Sur votre fiche Google", "lignes": ["Les vrais horaires", "Le bon numéro", "La bonne catégorie"]}, {"genre": "idee", "titre": "Ajoutez de vraies photos.", "texte": "La façade d’abord : elle aide à vous reconnaître en arrivant."}, {"genre": "idee", "titre": "Demandez un avis.", "texte": "Juste après un achat réussi, avec un lien. Jamais d’avis acheté."}], "fin": "Vérifiez votre fiche ce soir.", "legende": "Avant de se déplacer, beaucoup de clients vérifient sur Google. Une fiche à jour leur évite une porte fermée, et à vous un client perdu.\n\nLa vôtre est-elle à jour ?", "hashtags": ["Google", "CommerceLocal", "Safi"]},
-{"id": "google-reel-client", "theme": "google", "format": "reel", "titre": "Cherchez-vous comme un client.", "scenes": [{"titre": "Ouvrez Google", "texte": "En navigation privée.", "figure": "web"}, {"titre": "Tapez votre métier", "texte": "Suivi du nom de votre ville.", "figure": "marque"}, {"titre": "Regardez qui sort", "texte": "Et ce que leur fiche a de plus.", "figure": "image"}], "fin": "Vous êtes sur la première page ?", "legende": "Ne tapez pas votre propre nom : un nouveau client ne le connaît pas encore. Tapez votre métier et votre ville.\n\nDites-nous ce que vous trouvez.", "hashtags": ["Google", "CommerceLocal", "Maroc"]},
-{"id": "outils-cahier", "theme": "outils", "format": "carrousel", "titre": "Quand le cahier ne suffit plus", "figure": "ia", "diapos": [{"genre": "liste", "titre": "Les signes", "lignes": ["On note deux fois la même chose", "On cherche une page perdue", "Une seule personne sait tout"]}, {"genre": "idee", "titre": "Commencez petit.", "texte": "Un tableau partagé règle déjà beaucoup de choses."}, {"genre": "idee", "titre": "Puis posez la question.", "texte": "Quelle tâche vous coûte le plus de temps ? C’est elle qui choisit l’outil."}], "fin": "Votre cahier, vous le gardez ?", "legende": "Un cahier marche très bien, jusqu’au jour où l’équipe grandit. Inutile de tout changer : repérez d’abord ce qui bloque.\n\nQu’est-ce que vous notez encore à la main ?", "hashtags": ["Organisation", "Logiciel", "Safi"]},
-{"id": "photo-reel-produit", "theme": "photo", "format": "reel", "titre": "Une belle photo de produit, au téléphone.", "scenes": [{"titre": "Près d’une fenêtre", "texte": "Éteignez les autres lampes.", "figure": "image"}, {"titre": "Fond simple", "texte": "Un mur, un tissu uni, une table.", "figure": "web"}, {"titre": "Approchez-vous", "texte": "Montrez la matière, sans zoomer.", "figure": "marque"}], "fin": "Le produit d’abord, le décor ensuite.", "legende": "Votre travail est souvent plus beau que ses photos. Ces trois gestes ne coûtent rien et changent tout.\n\nEssayez avec un seul produit aujourd’hui.", "hashtags": ["Photo", "Produit", "Astuce"]}
+ {
+  "id": "ia-premiere-tache",
+  "theme": "ia",
+  "format": "carrousel",
+  "titre": "Par où commencer avec l’IA ?",
+  "figure": "ia",
+  "diapos": [
+   {
+    "genre": "idee",
+    "titre": "Choisissez une seule tâche.",
+    "texte": "Celle que vous refaites chaque semaine et qui vous ennuie. Pas dix à la fois.",
+    "titre_ar": "اختر مهمة واحدة فقط.",
+    "texte_ar": "تلك التي تعيدها كل أسبوع وتمل منها. لا عشر مهام دفعة واحدة."
+   },
+   {
+    "genre": "liste",
+    "titre": "De bonnes candidates",
+    "lignes": [
+     "Répondre toujours à la même question",
+     "Résumer un long document",
+     "Préparer le texte d’une annonce"
+    ],
+    "titre_ar": "مهام مناسبة للبداية",
+    "lignes_ar": [
+     "الجواب عن السؤال نفسه",
+     "تلخيص وثيقة طويلة",
+     "تحضير نص إعلان"
+    ]
+   },
+   {
+    "genre": "idee",
+    "titre": "Relisez avant d’envoyer.",
+    "texte": "L’IA peut se tromper avec assurance. La décision et la signature restent les vôtres.",
+    "titre_ar": "راجع قبل أن ترسل.",
+    "texte_ar": "قد يخطئ الذكاء الاصطناعي بكل ثقة. القرار والتوقيع يبقيان لك."
+   }
+  ],
+  "fin": "Quelle tâche vous prend trop de temps ?",
+  "legende": "On ne « passe pas à l’IA » en un jour. On commence par une tâche, une seule, et on regarde si elle fait vraiment gagner du temps.\n\nÉcrivez la vôtre en commentaire.",
+  "hashtags": [
+   "IA",
+   "Productivite",
+   "Safi"
+  ],
+  "titre_ar": "من أين تبدأ مع الذكاء الاصطناعي؟",
+  "fin_ar": "ما المهمة التي تأخذ منك وقتا طويلا؟",
+  "legende_ar": "لا ننتقل إلى الذكاء الاصطناعي في يوم واحد. نبدأ بمهمة واحدة، ثم نرى هل توفر الوقت فعلا.\n\nاكتب مهمتك في تعليق.",
+  "hashtags_ar": [
+   "الذكاء_الاصطناعي",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "ia-bonne-demande",
+  "theme": "ia",
+  "format": "carrousel",
+  "titre": "Une bonne demande change tout.",
+  "figure": "com",
+  "diapos": [
+   {
+    "genre": "exemple",
+    "titre": "Trop vague",
+    "texte": "« Écris un message pour mon restaurant. »",
+    "titre_ar": "طلب غامض",
+    "texte_ar": "« اكتب رسالة لمطعمي. »"
+   },
+   {
+    "genre": "exemple",
+    "titre": "Beaucoup mieux",
+    "texte": "« Écris un message WhatsApp de trois lignes, poli et chaleureux, pour confirmer une réservation de quatre personnes samedi à 20 h. »",
+    "titre_ar": "أفضل بكثير",
+    "texte_ar": "« اكتب رسالة واتساب من ثلاثة أسطر، بأسلوب مهذب ودافئ، لتأكيد حجز أربعة أشخاص يوم السبت على الساعة 20. »"
+   },
+   {
+    "genre": "liste",
+    "titre": "Dites toujours",
+    "lignes": [
+     "À qui vous parlez",
+     "Ce que vous voulez obtenir",
+     "La longueur et le ton"
+    ],
+    "titre_ar": "اذكر دائما",
+    "lignes_ar": [
+     "من تخاطب",
+     "ما الذي تريده",
+     "الطول والأسلوب"
+    ]
+   }
+  ],
+  "fin": "Enregistrez ce modèle pour demain.",
+  "legende": "L’IA ne lit pas dans vos pensées. Donnez-lui le contexte, le but, la longueur et le ton : la réponse n’a plus rien à voir.\n\nEssayez avec votre prochain message.",
+  "hashtags": [
+   "IA",
+   "Astuce",
+   "Safi"
+  ],
+  "titre_ar": "طلب واضح يغير كل شيء.",
+  "fin_ar": "احفظ هذا النموذج للغد.",
+  "legende_ar": "الذكاء الاصطناعي لا يقرأ أفكارك. أعطه السياق والهدف والطول والأسلوب، وسترى الفرق في الجواب.\n\nجرب ذلك في رسالتك القادمة.",
+  "hashtags_ar": [
+   "الذكاء_الاصطناعي",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "ia-ne-pas-donner",
+  "theme": "ia",
+  "format": "carrousel",
+  "titre": "Ce qu’on ne donne pas à une IA",
+  "figure": "image",
+  "diapos": [
+   {
+    "genre": "liste",
+    "titre": "Gardez pour vous",
+    "lignes": [
+     "Mots de passe et codes reçus",
+     "Numéros de carte et de compte",
+     "Papiers d’identité de vos clients"
+    ],
+    "titre_ar": "احتفظ بها لنفسك",
+    "lignes_ar": [
+     "كلمات السر والرموز",
+     "أرقام البطاقات والحسابات",
+     "وثائق هوية زبنائك"
+    ]
+   },
+   {
+    "genre": "idee",
+    "titre": "Remplacez les vrais noms.",
+    "texte": "« Client A » suffit pour obtenir un bon texte. Remettez le nom vous-même à la fin.",
+    "titre_ar": "عوض الأسماء الحقيقية.",
+    "texte_ar": "يكفي أن تكتب « الزبون أ » لتحصل على نص جيد. ثم أعد الاسم بنفسك في النهاية."
+   },
+   {
+    "genre": "idee",
+    "titre": "Regardez les réglages.",
+    "texte": "Beaucoup d’outils permettent de choisir si vos échanges servent à les améliorer.",
+    "titre_ar": "راجع الإعدادات.",
+    "texte_ar": "تتيح أدوات كثيرة أن تختار هل تستعمل محادثاتك لتحسينها."
+   }
+  ],
+  "fin": "Envoyez-le à un collègue pressé.",
+  "legende": "Utiliser l’IA au travail, oui. Y coller les papiers de ses clients, non.\n\nTrois réflexes simples à garder, et à partager avec votre équipe.",
+  "hashtags": [
+   "IA",
+   "Securite",
+   "Entreprise"
+  ],
+  "titre_ar": "ما لا نعطيه للذكاء الاصطناعي",
+  "fin_ar": "أرسله إلى زميل مستعجل.",
+  "legende_ar": "استعمال الذكاء الاصطناعي في العمل، نعم. لصق وثائق الزبناء فيه، لا.\n\nثلاث عادات بسيطة احتفظ بها وشاركها مع فريقك.",
+  "hashtags_ar": [
+   "الذكاء_الاصطناعي",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "ia-reel-trois-usages",
+  "theme": "ia",
+  "format": "reel",
+  "titre": "Trois façons d’utiliser l’IA dès ce soir",
+  "scenes": [
+   {
+    "titre": "Résumer un long texte",
+    "texte": "Collez-le et demandez cinq lignes.",
+    "figure": "web",
+    "titre_ar": "لخص نصا طويلا",
+    "texte_ar": "الصقه واطلب خمسة أسطر."
+   },
+   {
+    "titre": "Traduire un message",
+    "texte": "Précisez le ton : amical ou professionnel.",
+    "figure": "com",
+    "titre_ar": "ترجم رسالة",
+    "texte_ar": "حدد الأسلوب: ودي أو مهني."
+   },
+   {
+    "titre": "Préparer une réunion",
+    "texte": "Demandez les questions qu’on va vous poser.",
+    "figure": "ia",
+    "titre_ar": "حضر اجتماعا",
+    "texte_ar": "اطلب الأسئلة التي قد تطرح عليك."
+   }
+  ],
+  "fin": "Relisez toujours avant d’envoyer.",
+  "legende": "Pas besoin d’être informaticien. Trois usages simples, à essayer ce soir avec l’assistant de votre choix.\n\nLequel testez-vous en premier ?",
+  "hashtags": [
+   "IA",
+   "Astuce",
+   "Safi"
+  ],
+  "titre_ar": "ثلاث طرق لاستعمال الذكاء الاصطناعي الليلة",
+  "fin_ar": "راجع دائما قبل الإرسال.",
+  "legende_ar": "لا تحتاج أن تكون خبيرا في المعلوميات. ثلاثة استعمالات بسيطة جربها الليلة مع المساعد الذي تختاره.\n\nبأيها ستبدأ؟",
+  "hashtags_ar": [
+   "الذكاء_الاصطناعي",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "ia-reel-verifier",
+  "theme": "ia",
+  "format": "reel",
+  "titre": "L’IA se trompe. Voici comment le voir.",
+  "scenes": [
+   {
+    "titre": "Demandez la source",
+    "texte": "Puis ouvrez-la vous-même.",
+    "figure": "web",
+    "titre_ar": "اطلب المصدر",
+    "texte_ar": "ثم افتحه بنفسك."
+   },
+   {
+    "titre": "Vérifiez les chiffres",
+    "texte": "Dates, prix et noms en premier.",
+    "figure": "marque",
+    "titre_ar": "تحقق من الأرقام",
+    "texte_ar": "التواريخ والأثمنة والأسماء أولا."
+   },
+   {
+    "titre": "Reposez la question",
+    "texte": "Deux réponses différentes ? Cherchez ailleurs.",
+    "figure": "com",
+    "titre_ar": "أعد السؤال",
+    "texte_ar": "جوابان مختلفان؟ ابحث في مكان آخر."
+   }
+  ],
+  "fin": "L’outil propose, vous décidez.",
+  "legende": "Une IA peut écrire une erreur avec beaucoup d’assurance. Trois réflexes pour ne pas vous faire avoir.\n\nEnregistrez pour la prochaine fois.",
+  "hashtags": [
+   "IA",
+   "Conseil",
+   "Maroc"
+  ],
+  "titre_ar": "الذكاء الاصطناعي يخطئ. هكذا تكتشف ذلك.",
+  "fin_ar": "الأداة تقترح، وأنت تقرر.",
+  "legende_ar": "قد يكتب الذكاء الاصطناعي خطأ بثقة كبيرة. ثلاث عادات تحميك من ذلك.\n\nاحفظها للمرة القادمة.",
+  "hashtags_ar": [
+   "الذكاء_الاصطناعي",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "ia-reel-petit-commerce",
+  "theme": "ia",
+  "format": "reel",
+  "titre": "Un petit commerce peut utiliser l’IA.",
+  "scenes": [
+   {
+    "titre": "Décrire un produit",
+    "texte": "Donnez la matière, la taille et l’usage.",
+    "figure": "image",
+    "titre_ar": "صف منتجا",
+    "texte_ar": "اذكر المادة والمقاس والاستعمال."
+   },
+   {
+    "titre": "Répondre aux avis",
+    "texte": "Un brouillon poli, que vous corrigez.",
+    "figure": "com",
+    "titre_ar": "أجب عن الآراء",
+    "texte_ar": "مسودة مهذبة تصححها أنت."
+   },
+   {
+    "titre": "Trier ses idées",
+    "texte": "Dictez en vrac, demandez une liste.",
+    "figure": "ia",
+    "titre_ar": "رتب أفكارك",
+    "texte_ar": "تكلم بحرية ثم اطلب لائحة."
+   }
+  ],
+  "fin": "Une tâche à la fois.",
+  "legende": "Pas besoin d’une grande équipe. Un téléphone, une tâche précise et une relecture : c’est suffisant pour commencer.\n\nVous tenez quel commerce ?",
+  "hashtags": [
+   "IA",
+   "Commerce",
+   "Safi"
+  ],
+  "titre_ar": "المتجر الصغير أيضا يستفيد من الذكاء الاصطناعي.",
+  "fin_ar": "مهمة واحدة في كل مرة.",
+  "legende_ar": "لا تحتاج فريقا كبيرا. هاتف ومهمة محددة ومراجعة: هذا يكفي للبداية.\n\nما نوع تجارتك؟",
+  "hashtags_ar": [
+   "الذكاء_الاصطناعي",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "fen-methode",
+  "theme": "fenouria",
+  "format": "carrousel",
+  "titre": "Votre projet avance avec vous.",
+  "figure": "web",
+  "diapos": [
+   {
+    "genre": "idee",
+    "titre": "D’abord, on écoute.",
+    "texte": "Un échange sur WhatsApp ou à Safi, puis une proposition écrite.",
+    "titre_ar": "نستمع أولا.",
+    "texte_ar": "حديث على واتساب أو في آسفي، ثم عرض مكتوب."
+   },
+   {
+    "genre": "idee",
+    "titre": "Ensuite, on montre.",
+    "texte": "Vous voyez une direction avant que tout soit construit.",
+    "titre_ar": "ثم نريك.",
+    "texte_ar": "ترى التوجه قبل أن نبني كل شيء."
+   },
+   {
+    "genre": "liste",
+    "titre": "À la fin, vous recevez",
+    "lignes": [
+     "La mise en ligne",
+     "Une prise en main avec votre équipe",
+     "Des explications écrites"
+    ],
+    "titre_ar": "وفي النهاية تتسلم",
+    "lignes_ar": [
+     "النشر على الإنترنت",
+     "تدريبا مع فريقك",
+     "شروحات مكتوبة"
+    ]
+   }
+  ],
+  "fin": "Racontez votre idée en deux phrases.",
+  "legende": "Rien n’avance sans votre accord. C’est la règle la plus simple de FENOURIA, et la plus utile.\n\nÉcrivez-nous sur WhatsApp : 06 63 54 55 08",
+  "hashtags": [
+   "AgenceWeb",
+   "Safi",
+   "Maroc"
+  ],
+  "titre_ar": "مشروعك يتقدم معك.",
+  "fin_ar": "احك لنا فكرتك في جملتين.",
+  "legende_ar": "لا شيء يتقدم دون موافقتك. إنها أبسط قاعدة في FENOURIA، وأكثرها فائدة.\n\nراسلنا على واتساب: 06 63 54 55 08",
+  "hashtags_ar": [
+   "تصميم",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "fen-refus",
+  "theme": "fenouria",
+  "format": "carrousel",
+  "titre": "Ce qu’on refuse de faire",
+  "figure": "marque",
+  "diapos": [
+   {
+    "genre": "idee",
+    "titre": "Inventer des avis.",
+    "texte": "Ni faux clients, ni faux chiffres. Un vrai avis vaut mieux que cent inventés.",
+    "titre_ar": "اختلاق الآراء.",
+    "texte_ar": "لا زبناء وهميين ولا أرقام كاذبة. رأي حقيقي واحد خير من مئة مختلقة."
+   },
+   {
+    "genre": "idee",
+    "titre": "Acheter des abonnés.",
+    "texte": "Ils ne réservent pas, n’achètent pas et ne reviennent pas.",
+    "titre_ar": "شراء المتابعين.",
+    "texte_ar": "لا يحجزون ولا يشترون ولا يعودون."
+   },
+   {
+    "genre": "idee",
+    "titre": "Vendre trop grand.",
+    "texte": "Quand une page suffit, on ne vend pas un site.",
+    "titre_ar": "بيع أكثر من الحاجة.",
+    "texte_ar": "حين تكفي صفحة واحدة، لا نبيع موقعا."
+   }
+  ],
+  "fin": "Créer libre. Guider juste.",
+  "legende": "On vous dit ce qui est utile, ce qui peut attendre et ce qui ne servirait à rien. Même quand cela réduit le devis.",
+  "hashtags": [
+   "Agence",
+   "Safi",
+   "Design"
+  ],
+  "titre_ar": "ما نرفض القيام به",
+  "fin_ar": "نبدع بحرية. نرشد بصدق.",
+  "legende_ar": "نقول لك ما هو مفيد، وما يمكن أن ينتظر، وما لن ينفعك. حتى حين يخفض ذلك قيمة العرض.",
+  "hashtags_ar": [
+   "تصميم",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "fen-reel-metiers",
+  "theme": "fenouria",
+  "format": "reel",
+  "titre": "Une idée. Une seule équipe.",
+  "scenes": [
+   {
+    "titre": "On dessine votre marque",
+    "texte": "Un signe reconnaissable, partout.",
+    "figure": "marque",
+    "titre_ar": "نصمم علامتك",
+    "texte_ar": "رمز يعرفه الناس في كل مكان."
+   },
+   {
+    "titre": "On construit vos outils",
+    "texte": "Sites et logiciels, en trois langues.",
+    "figure": "web",
+    "titre_ar": "نبني أدواتك",
+    "texte_ar": "مواقع وبرامج بثلاث لغات."
+   },
+   {
+    "titre": "On montre votre travail",
+    "texte": "Des photos vraies, une parole régulière.",
+    "figure": "image",
+    "titre_ar": "نبرز عملك",
+    "texte_ar": "صور حقيقية وحضور منتظم."
+   }
+  ],
+  "fin": "Agence web, design, IA et photo à Safi",
+  "legende": "Un logo, un site, un logiciel et des photos se répondent mieux quand la même équipe les pense ensemble.\n\nParlez-nous de votre projet : 06 63 54 55 08",
+  "hashtags": [
+   "AgenceWeb",
+   "Safi",
+   "Design"
+  ],
+  "titre_ar": "فكرة واحدة. فريق واحد.",
+  "fin_ar": "وكالة ويب وتصميم وذكاء اصطناعي وتصوير في آسفي",
+  "legende_ar": "الشعار والموقع والبرنامج والصور تنسجم أكثر حين يفكر فيها الفريق نفسه.\n\nحدثنا عن مشروعك: 06 63 54 55 08",
+  "hashtags_ar": [
+   "تصميم",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "fen-reel-automatiser",
+  "theme": "fenouria",
+  "format": "reel",
+  "titre": "Vous recopiez encore à la main ?",
+  "scenes": [
+   {
+    "titre": "On repère la tâche",
+    "texte": "Celle qui se répète chaque jour.",
+    "figure": "marque",
+    "titre_ar": "نحدد المهمة",
+    "texte_ar": "تلك التي تتكرر كل يوم."
+   },
+   {
+    "titre": "On relie vos outils",
+    "texte": "Messages, documents, tableaux.",
+    "figure": "ia",
+    "titre_ar": "نربط أدواتك",
+    "texte_ar": "الرسائل والوثائق والجداول."
+   },
+   {
+    "titre": "Vous validez",
+    "texte": "Une personne garde la décision.",
+    "figure": "com",
+    "titre_ar": "أنت توافق",
+    "texte_ar": "يبقى القرار بيد إنسان."
+   }
+  ],
+  "fin": "Moins de copier-coller, plus de métier",
+  "legende": "Factures, relevés, réservations, réponses toujours identiques : les tâches qui se répètent partent dans la machine. Les décisions restent chez vous.\n\nLaquelle vous pèse le plus ?",
+  "hashtags": [
+   "Automatisation",
+   "IA",
+   "Safi"
+  ],
+  "titre_ar": "ما زلت تعيد الكتابة باليد؟",
+  "fin_ar": "نسخ ولصق أقل، ووقت أكثر لمهنتك",
+  "legende_ar": "فواتير وكشوف وحجوزات وأجوبة متشابهة: المهام المتكررة للآلة، والقرارات تبقى عندك.\n\nأي مهمة تتعبك أكثر؟",
+  "hashtags_ar": [
+   "تصميم",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "web-pourquoi",
+  "theme": "web",
+  "format": "carrousel",
+  "titre": "Instagram ne remplace pas un site.",
+  "figure": "web",
+  "diapos": [
+   {
+    "genre": "idee",
+    "titre": "Le client pressé cherche vite.",
+    "texte": "Horaires, lieu, prix, téléphone : sur un site, tout tient sur une page.",
+    "titre_ar": "الزبون المستعجل يبحث بسرعة.",
+    "texte_ar": "المواعيد والمكان والأثمنة والهاتف: في الموقع، كل شيء في صفحة واحدة."
+   },
+   {
+    "genre": "idee",
+    "titre": "Votre adresse vous appartient.",
+    "texte": "Un compte peut être bloqué ou piraté. Un nom de domaine renouvelé à votre nom reste à vous.",
+    "titre_ar": "عنوانك ملك لك.",
+    "texte_ar": "قد يغلق الحساب أو يخترق. أما اسم النطاق المسجل باسمك والمجدد فيبقى لك."
+   },
+   {
+    "genre": "liste",
+    "titre": "Un site travaille aussi pour",
+    "lignes": [
+     "Ceux qui n’ont pas Instagram",
+     "Ceux qui cherchent sur Google",
+     "Ceux qui comparent le soir"
+    ],
+    "titre_ar": "الموقع يعمل أيضا من أجل",
+    "lignes_ar": [
+     "من لا يستعمل إنستغرام",
+     "من يبحث على غوغل",
+     "من يقارن في المساء"
+    ]
+   }
+  ],
+  "fin": "Vos clients vous trouvent où ?",
+  "legende": "Les réseaux font connaître. Le site répond aux questions et prend la demande, même quand vous êtes occupé. Les deux travaillent mieux ensemble.\n\nEt vous, où vos clients vous trouvent-ils ?",
+  "hashtags": [
+   "SiteWeb",
+   "Commerce",
+   "Safi"
+  ],
+  "titre_ar": "إنستغرام لا يعوض الموقع.",
+  "fin_ar": "أين يجدك زبناؤك؟",
+  "legende_ar": "الشبكات تعرف الناس بك. والموقع يجيب عن الأسئلة ويستقبل الطلب، حتى حين تكون مشغولا. وهما أفضل معا.\n\nوأنت، أين يجدك زبناؤك؟",
+  "hashtags_ar": [
+   "موقع_إلكتروني",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "web-reel-telephone",
+  "theme": "web",
+  "format": "reel",
+  "titre": "Ouvrez votre site sur un téléphone.",
+  "scenes": [
+   {
+    "titre": "On lit sans zoomer ?",
+    "texte": "Sinon, le texte est trop petit.",
+    "figure": "web",
+    "titre_ar": "هل نقرأ دون تكبير؟",
+    "texte_ar": "إن لم يكن، فالخط صغير جدا."
+   },
+   {
+    "titre": "On appelle en un geste ?",
+    "texte": "Le numéro doit s’ouvrir tout seul.",
+    "figure": "com",
+    "titre_ar": "هل نتصل بلمسة؟",
+    "texte_ar": "يجب أن يفتح الرقم وحده."
+   },
+   {
+    "titre": "On comprend vite ?",
+    "texte": "Ce que vous faites, et où.",
+    "figure": "marque",
+    "titre_ar": "هل نفهم بسرعة؟",
+    "texte_ar": "ماذا تقدم، وأين."
+   }
+  ],
+  "fin": "Faites le test maintenant.",
+  "legende": "Vos clients regardent souvent votre site debout, dans la rue, avec une seule main. Prenez votre téléphone et répondez honnêtement à ces trois questions.\n\nCombien de oui ?",
+  "hashtags": [
+   "SiteWeb",
+   "Conseil",
+   "Maroc"
+  ],
+  "titre_ar": "افتح موقعك على الهاتف.",
+  "fin_ar": "قم بالتجربة الآن.",
+  "legende_ar": "كثيرا ما يفتح الزبون موقعك واقفا في الشارع، وبيد واحدة. خذ هاتفك وأجب بصدق عن هذه الأسئلة الثلاثة.\n\nكم مرة أجبت بنعم؟",
+  "hashtags_ar": [
+   "موقع_إلكتروني",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "mkt-idees",
+  "theme": "marketing",
+  "format": "carrousel",
+  "titre": "Pas d’idée de publication ?",
+  "figure": "com",
+  "diapos": [
+   {
+    "genre": "idee",
+    "titre": "Montrez un geste.",
+    "texte": "Une pâte qu’on étale, un moteur qu’on ouvre, un tissu qu’on coupe.",
+    "titre_ar": "أظهر حركة من عملك.",
+    "texte_ar": "عجين يبسط، محرك يفتح، ثوب يقص."
+   },
+   {
+    "genre": "idee",
+    "titre": "Répondez à une question.",
+    "texte": "Celle que les clients vous posent toutes les semaines.",
+    "titre_ar": "أجب عن سؤال.",
+    "texte_ar": "ذلك الذي يطرحه الزبناء كل أسبوع."
+   },
+   {
+    "genre": "liste",
+    "titre": "Et aussi",
+    "lignes": [
+     "Un produit et son histoire",
+     "Une erreur que l’on évite",
+     "Ce qui change cette saison"
+    ],
+    "titre_ar": "وأيضا",
+    "lignes_ar": [
+     "منتج وقصته",
+     "خطأ يمكن تجنبه",
+     "جديد هذا الموسم"
+    ]
+   }
+  ],
+  "fin": "Choisissez-en une pour demain.",
+  "legende": "Vous avez déjà la matière : c’est votre journée de travail. Ce qui vous semble banal intéresse ceux qui ne connaissent pas votre métier.\n\nQuel est le vôtre ?",
+  "hashtags": [
+   "Marketing",
+   "Commerce",
+   "Safi"
+  ],
+  "titre_ar": "لا فكرة لديك للنشر؟",
+  "fin_ar": "اختر واحدة ليوم الغد.",
+  "legende_ar": "المادة عندك من قبل: إنها يوم عملك. ما تراه عاديا يهم من لا يعرف مهنتك.\n\nما هي مهنتك؟",
+  "hashtags_ar": [
+   "تسويق",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "mkt-reel-avis",
+  "theme": "marketing",
+  "format": "reel",
+  "titre": "Un avis négatif ? Respirez.",
+  "scenes": [
+   {
+    "titre": "Remerciez",
+    "texte": "Même si c’est difficile.",
+    "figure": "com",
+    "titre_ar": "اشكره",
+    "texte_ar": "حتى لو كان صعبا."
+   },
+   {
+    "titre": "Restez précis",
+    "texte": "Expliquez les faits, sans attaquer.",
+    "figure": "marque",
+    "titre_ar": "كن دقيقا",
+    "texte_ar": "اشرح ما حدث دون هجوم."
+   },
+   {
+    "titre": "Proposez une suite",
+    "texte": "Un appel, un message, une solution.",
+    "figure": "ia",
+    "titre_ar": "اقترح حلا",
+    "texte_ar": "مكالمة أو رسالة أو حل."
+   }
+  ],
+  "fin": "Les futurs clients lisent aussi votre réponse.",
+  "legende": "On ne répond pas seulement à la personne qui se plaint. On répond à toutes celles qui liront plus tard.\n\nEnregistrez ces trois étapes.",
+  "hashtags": [
+   "Marketing",
+   "AvisClients",
+   "Conseil"
+  ],
+  "titre_ar": "رأي سلبي؟ خذ نفسا.",
+  "fin_ar": "الزبناء القادمون يقرؤون جوابك أيضا.",
+  "legende_ar": "أنت لا تجيب من اشتكى فقط، بل كل من سيقرأ لاحقا.\n\nاحفظ هذه الخطوات الثلاث.",
+  "hashtags_ar": [
+   "تسويق",
+   "آسفي"
+  ]
+ },
+ {
+  "id": "video-vingt-secondes",
+  "theme": "video",
+  "format": "carrousel",
+  "titre": "Votre vidéo promo en 20 secondes",
+  "figure": "image",
+  "diapos": [
+   {
+    "genre": "idee",
+    "titre": "Commencez par le geste.",
+    "texte": "Pas par le logo. Montrez tout de suite ce que vous faites de plus beau.",
+    "titre_ar": "ابدأ بالحركة.",
+    "texte_ar": "لا بالشعار. أظهر فورا أجمل ما تصنعه."
+   },
+   {
+    "genre": "liste",
+    "titre": "Puis trois plans",
+    "lignes": [
+     "Le lieu, vu de l’entrée",
+     "Les mains au travail",
+     "Le résultat, de près"
+    ],
+    "titre_ar": "ثم ثلاث لقطات",
+    "lignes_ar": [
+     "المكان من المدخل",
+     "اليدان أثناء العمل",
+     "النتيجة عن قرب"
+    ]
+   },
+   {
+    "genre": "idee",
+    "titre": "Finissez par une action.",
+    "texte": "Où venir, à quelle heure, comment réserver. Une seule demande.",
+    "titre_ar": "اختم بدعوة.",
+    "texte_ar": "أين يأتي الزبون، ومتى، وكيف يحجز. طلب واحد فقط."
+   }
+  ],
+  "fin": "Filmez-la avec votre téléphone.",
+  "legende": "Pas besoin de matériel compliqué pour une première vidéo de votre commerce. Un téléphone, la lumière du jour et ce plan simple suffisent.\n\nPour quel métier voulez-vous des idées ?",
+  "hashtags": [
+   "Video",
+   "Commerce",
+   "Astuce"
+  ],
+  "titre_ar": "فيديو ترويجي في 20 ثانية",
+  "fin_ar": "صوره بهاتفك.",
+  "legende_ar": "لا تحتاج معدات معقدة لأول فيديو عن محلك. هاتف وضوء النهار وهذه الخطة البسيطة تكفي.\n\nلأي مهنة تريد أفكارا؟",
+  "hashtags_ar": [
+   "فيديو",
+   "تجارة"
+  ]
+ },
+ {
+  "id": "video-reel-qualite",
+  "theme": "video",
+  "format": "reel",
+  "titre": "Des vidéos plus nettes, sans matériel.",
+  "scenes": [
+   {
+    "titre": "Nettoyez l’objectif",
+    "texte": "Un coin de tissu doux suffit.",
+    "figure": "image",
+    "titre_ar": "نظف العدسة",
+    "texte_ar": "طرف ثوب ناعم يكفي."
+   },
+   {
+    "titre": "Posez le téléphone",
+    "texte": "Une étagère, un verre, un livre.",
+    "figure": "web",
+    "titre_ar": "ثبت الهاتف",
+    "texte_ar": "على رف أو كأس أو كتاب."
+   },
+   {
+    "titre": "Tournez-vous vers la fenêtre",
+    "texte": "La lumière devant, jamais derrière.",
+    "figure": "marque",
+    "titre_ar": "توجه نحو النافذة",
+    "texte_ar": "الضوء أمامك، لا خلفك."
+   }
+  ],
+  "fin": "Testez sur votre prochaine vidéo.",
+  "legende": "Avant d’acheter du matériel, essayez ces trois réflexes gratuits. La différence se voit tout de suite.\n\nVous filmez quoi cette semaine ?",
+  "hashtags": [
+   "Video",
+   "Astuce",
+   "Reels"
+  ],
+  "titre_ar": "فيديوهات أوضح دون معدات.",
+  "fin_ar": "جربها في الفيديو القادم.",
+  "legende_ar": "قبل شراء أي معدات، جرب هذه العادات المجانية الثلاث. ستلاحظ الفرق فورا.\n\nماذا ستصور هذا الأسبوع؟",
+  "hashtags_ar": [
+   "فيديو",
+   "تجارة"
+  ]
+ },
+ {
+  "id": "marque-logo-test",
+  "theme": "marque",
+  "format": "carrousel",
+  "titre": "Votre logo passe-t-il le test ?",
+  "figure": "marque",
+  "diapos": [
+   {
+    "genre": "idee",
+    "titre": "Réduisez-le.",
+    "texte": "À la taille d’un ongle, on doit encore le reconnaître.",
+    "titre_ar": "صغره.",
+    "texte_ar": "بحجم الظفر، يجب أن نتعرف عليه."
+   },
+   {
+    "genre": "idee",
+    "titre": "Enlevez la couleur.",
+    "texte": "En noir sur blanc, il doit tenir debout. Pensez au tampon et à la facture.",
+    "titre_ar": "انزع اللون.",
+    "texte_ar": "بالأسود على الأبيض يجب أن يبقى واضحا. فكر في الختم والفاتورة."
+   },
+   {
+    "genre": "idee",
+    "titre": "Reculez de dix pas.",
+    "texte": "Depuis le trottoir d’en face, l’enseigne se lit-elle encore ?",
+    "titre_ar": "ابتعد عشر خطوات.",
+    "texte_ar": "من الرصيف المقابل، هل ما زالت اللافتة مقروءة؟"
+   }
+  ],
+  "fin": "Alors, combien de tests réussis ?",
+  "legende": "Un logo ne vit pas seulement sur un écran. Il passe sur une enseigne, une facture, un sac, une petite photo de profil.\n\nFaites les trois tests et dites-nous le résultat.",
+  "hashtags": [
+   "Logo",
+   "Design",
+   "Safi"
+  ],
+  "titre_ar": "هل ينجح شعارك في الاختبار؟",
+  "fin_ar": "كم اختبارا نجحت فيه؟",
+  "legende_ar": "الشعار لا يعيش على الشاشة فقط. تجده على لافتة وفاتورة وكيس وصورة حساب صغيرة.\n\nقم بالاختبارات الثلاثة وأخبرنا بالنتيجة.",
+  "hashtags_ar": [
+   "شعار",
+   "تصميم"
+  ]
+ },
+ {
+  "id": "marque-reel-coherence",
+  "theme": "marque",
+  "format": "reel",
+  "titre": "Trop de styles, on ne vous reconnaît plus.",
+  "scenes": [
+   {
+    "titre": "Trois couleurs",
+    "texte": "Toujours les mêmes, partout.",
+    "figure": "marque",
+    "titre_ar": "ثلاثة ألوان",
+    "texte_ar": "هي نفسها في كل مكان."
+   },
+   {
+    "titre": "Deux écritures",
+    "texte": "Une pour les titres, une pour lire.",
+    "figure": "web",
+    "titre_ar": "خطان",
+    "texte_ar": "واحد للعناوين وواحد للقراءة."
+   },
+   {
+    "titre": "Un seul ton",
+    "texte": "Simple, chaleureux ou direct. Choisissez.",
+    "figure": "com",
+    "titre_ar": "أسلوب واحد",
+    "texte_ar": "بسيط أو دافئ أو مباشر. اختر."
+   }
+  ],
+  "fin": "La répétition crée la mémoire.",
+  "legende": "Enseigne, menu, publications, factures : quand tout se ressemble, on vous reconnaît avant même de lire votre nom.\n\nVotre marque tient en combien de couleurs ?",
+  "hashtags": [
+   "Marque",
+   "Design",
+   "Commerce"
+  ],
+  "titre_ar": "أساليب كثيرة، فلا يعرفك أحد.",
+  "fin_ar": "التكرار يصنع الذاكرة.",
+  "legende_ar": "اللافتة والقائمة والمنشورات والفواتير: حين يتشابه كل شيء، يعرفك الناس قبل قراءة اسمك.\n\nكم لونا في علامتك؟",
+  "hashtags_ar": [
+   "شعار",
+   "تصميم"
+  ]
+ },
+ {
+  "id": "google-fiche",
+  "theme": "google",
+  "format": "carrousel",
+  "titre": "On vous cherche. On vous trouve ?",
+  "figure": "web",
+  "diapos": [
+   {
+    "genre": "liste",
+    "titre": "Sur votre fiche Google",
+    "lignes": [
+     "Les vrais horaires",
+     "Le bon numéro",
+     "La bonne catégorie"
+    ],
+    "titre_ar": "في صفحتك على غوغل",
+    "lignes_ar": [
+     "المواعيد الصحيحة",
+     "الرقم الصحيح",
+     "الفئة المناسبة"
+    ]
+   },
+   {
+    "genre": "idee",
+    "titre": "Ajoutez de vraies photos.",
+    "texte": "La façade d’abord : elle aide à vous reconnaître en arrivant.",
+    "titre_ar": "أضف صورا حقيقية.",
+    "texte_ar": "الواجهة أولا: تساعد الزبون على التعرف عليك عند وصوله."
+   },
+   {
+    "genre": "idee",
+    "titre": "Demandez un avis.",
+    "texte": "Juste après un achat réussi, avec un lien. Jamais d’avis acheté.",
+    "titre_ar": "اطلب رأيا.",
+    "texte_ar": "مباشرة بعد شراء ناجح، مع رابط. ولا تشتر الآراء أبدا."
+   }
+  ],
+  "fin": "Vérifiez votre fiche ce soir.",
+  "legende": "Avant de se déplacer, beaucoup de clients vérifient sur Google. Une fiche à jour leur évite une porte fermée, et à vous un client perdu.\n\nLa vôtre est-elle à jour ?",
+  "hashtags": [
+   "Google",
+   "CommerceLocal",
+   "Safi"
+  ],
+  "titre_ar": "يبحثون عنك. هل يجدونك؟",
+  "fin_ar": "راجع صفحتك هذا المساء.",
+  "legende_ar": "قبل التنقل، يتحقق كثير من الزبناء على غوغل. صفحة محدثة تجنبهم بابا مغلقا، وتجنبك خسارة زبون.\n\nهل صفحتك محدثة؟",
+  "hashtags_ar": [
+   "غوغل",
+   "تجارة"
+  ]
+ },
+ {
+  "id": "google-reel-client",
+  "theme": "google",
+  "format": "reel",
+  "titre": "Cherchez-vous comme un client.",
+  "scenes": [
+   {
+    "titre": "Ouvrez Google",
+    "texte": "En navigation privée.",
+    "figure": "web",
+    "titre_ar": "افتح غوغل",
+    "texte_ar": "في وضع التصفح الخفي."
+   },
+   {
+    "titre": "Tapez votre métier",
+    "texte": "Suivi du nom de votre ville.",
+    "figure": "marque",
+    "titre_ar": "اكتب مهنتك",
+    "texte_ar": "ثم اسم مدينتك."
+   },
+   {
+    "titre": "Regardez qui sort",
+    "texte": "Et ce que leur fiche a de plus.",
+    "figure": "image",
+    "titre_ar": "انظر من يظهر",
+    "texte_ar": "وما الذي يميز صفحته."
+   }
+  ],
+  "fin": "Vous êtes sur la première page ?",
+  "legende": "Ne tapez pas votre propre nom : un nouveau client ne le connaît pas encore. Tapez votre métier et votre ville.\n\nDites-nous ce que vous trouvez.",
+  "hashtags": [
+   "Google",
+   "CommerceLocal",
+   "Maroc"
+  ],
+  "titre_ar": "ابحث عن نفسك كأنك زبون.",
+  "fin_ar": "هل أنت في الصفحة الأولى؟",
+  "legende_ar": "لا تكتب اسمك: الزبون الجديد لا يعرفه بعد. اكتب مهنتك ومدينتك.\n\nأخبرنا بما وجدت.",
+  "hashtags_ar": [
+   "غوغل",
+   "تجارة"
+  ]
+ },
+ {
+  "id": "outils-cahier",
+  "theme": "outils",
+  "format": "carrousel",
+  "titre": "Quand le cahier ne suffit plus",
+  "figure": "ia",
+  "diapos": [
+   {
+    "genre": "liste",
+    "titre": "Les signes",
+    "lignes": [
+     "On note deux fois la même chose",
+     "On cherche une page perdue",
+     "Une seule personne sait tout"
+    ],
+    "titre_ar": "العلامات",
+    "lignes_ar": [
+     "نكتب الشيء نفسه مرتين",
+     "نبحث عن صفحة ضائعة",
+     "شخص واحد يعرف كل شيء"
+    ]
+   },
+   {
+    "genre": "idee",
+    "titre": "Commencez petit.",
+    "texte": "Un tableau partagé règle déjà beaucoup de choses.",
+    "titre_ar": "ابدأ بالقليل.",
+    "texte_ar": "جدول مشترك يحل أشياء كثيرة."
+   },
+   {
+    "genre": "idee",
+    "titre": "Puis posez la question.",
+    "texte": "Quelle tâche vous coûte le plus de temps ? C’est elle qui choisit l’outil.",
+    "titre_ar": "ثم اطرح السؤال.",
+    "texte_ar": "أي مهمة تأخذ منك أكثر وقت؟ هي التي تحدد الأداة."
+   }
+  ],
+  "fin": "Votre cahier, vous le gardez ?",
+  "legende": "Un cahier marche très bien, jusqu’au jour où l’équipe grandit. Inutile de tout changer : repérez d’abord ce qui bloque.\n\nQu’est-ce que vous notez encore à la main ?",
+  "hashtags": [
+   "Organisation",
+   "Logiciel",
+   "Safi"
+  ],
+  "titre_ar": "حين لا يكفي الدفتر",
+  "fin_ar": "ودفترك، هل ستحتفظ به؟",
+  "legende_ar": "الدفتر جيد جدا إلى أن يكبر الفريق. لا داعي لتغيير كل شيء: حدد أولا ما يعطلك.\n\nما الذي ما زلت تكتبه باليد؟",
+  "hashtags_ar": [
+   "تنظيم_العمل",
+   "تجارة"
+  ]
+ },
+ {
+  "id": "photo-reel-produit",
+  "theme": "photo",
+  "format": "reel",
+  "titre": "Une belle photo de produit, au téléphone.",
+  "scenes": [
+   {
+    "titre": "Près d’une fenêtre",
+    "texte": "Éteignez les autres lampes.",
+    "figure": "image",
+    "titre_ar": "قرب نافذة",
+    "texte_ar": "أطفئ المصابيح الأخرى."
+   },
+   {
+    "titre": "Fond simple",
+    "texte": "Un mur, un tissu uni, une table.",
+    "figure": "web",
+    "titre_ar": "خلفية بسيطة",
+    "texte_ar": "جدار أو ثوب بلون واحد أو طاولة."
+   },
+   {
+    "titre": "Approchez-vous",
+    "texte": "Montrez la matière, sans zoomer.",
+    "figure": "marque",
+    "titre_ar": "اقترب",
+    "texte_ar": "أظهر المادة دون تكبير."
+   }
+  ],
+  "fin": "Le produit d’abord, le décor ensuite.",
+  "legende": "Votre travail est souvent plus beau que ses photos. Ces trois gestes ne coûtent rien et changent tout.\n\nEssayez avec un seul produit aujourd’hui.",
+  "hashtags": [
+   "Photo",
+   "Produit",
+   "Astuce"
+  ],
+  "titre_ar": "صورة جميلة لمنتجك بالهاتف.",
+  "fin_ar": "المنتج أولا، والديكور بعده.",
+  "legende_ar": "عملك غالبا أجمل من صوره. هذه الخطوات الثلاث لا تكلف شيئا وتصنع الفرق.\n\nجربها اليوم مع منتج واحد.",
+  "hashtags_ar": [
+   "تصوير",
+   "تجارة"
+  ]
+ }
 ]
