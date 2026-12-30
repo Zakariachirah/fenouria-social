@@ -1,9 +1,7 @@
 name: Publication du jour
 on:
-  # GitHub démarre souvent avec des heures de retard. On frappe donc à la porte chaque heure :
-  # un départ trop tôt s'arrête, un départ entre 15 h et 18 h attend 18 h, après 21 h 30 on ne publie plus.
-  schedule:            # heures GMT, donc heure du Maroc
-    - cron: '13 7-19 * * *'
+  # Pas d'horaire GitHub : il démarrait avec des heures de retard, ou pas du tout.
+  # Une tâche programmée du compte Claude lance ce programme chaque jour vers 17 h 50 (mode « publier »).
   workflow_dispatch:
     inputs:
       mode:
@@ -29,21 +27,23 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 60
     steps:
-      - name: Attendre 18 h
+      - name: Déjà publié aujourd'hui ?
         id: heure
+        env:
+          MODE: ${{ inputs.mode }}
         run: |
           echo "ok=oui" >> "$GITHUB_OUTPUT"
-          [ "$GITHUB_EVENT_NAME" = schedule ] || exit 0
-          m=$((10#$(date -u +%H) * 60 + 10#$(date -u +%M)))
-          fait=$(curl -sf "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/etat/journal.json?$RANDOM" | grep -c "\"date\": \"$(date -u +%F)\"" || true)
-          if [ "${fait:-0}" -gt 0 ] || [ $m -lt 895 ] || [ $m -gt 1290 ]; then echo "ok=non" >> "$GITHUB_OUTPUT"; echo "Rien à faire maintenant."; exit 0; fi
-          if [ $m -lt 1075 ]; then sleep $(((1075 - m) * 60)); fi
+          [ "$MODE" = publier ] || exit 0
+          # l'API donne le journal à jour tout de suite, contrairement à raw.githubusercontent.com
+          if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/etat/journal.json?ref=main" > /tmp/journal.json; then
+            if grep -q "\"date\": \"$(date -u +%F)\"" /tmp/journal.json; then echo "ok=non" >> "$GITHUB_OUTPUT"; echo "::notice title=Rien à faire::Déjà publié aujourd'hui."; fi
+          else echo "::error::Journal illisible"; exit 1; fi
       - uses: actions/checkout@v5
         if: steps.heure.outputs.ok == 'oui'
         with:
-          ref: main   # relit le journal à jour : évite un doublon si deux réveils se suivent
+          ref: main   # relit le journal à jour : évite un doublon si deux lancements se suivent
       - uses: actions/setup-python@v6
         if: steps.heure.outputs.ok == 'oui'
         with:
@@ -66,7 +66,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          MODE: ${{ github.event_name == 'schedule' && 'publier' || inputs.mode }}
+          MODE: ${{ inputs.mode }}
           THEME: ${{ inputs.theme }}
           FORMAT: ${{ inputs.format }}
         run: |
