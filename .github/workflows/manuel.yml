@@ -5,20 +5,29 @@ on:
       nom: {description: 'Dossier dans manuel/', required: true}
       sha: {description: 'Commit de la branche « manuel »', required: true}
       mode: {type: choice, options: [controler, publier], default: controler}
+      heure: {description: 'Heure de mise en ligne aujourd’hui, GMT, ex. 18:00 (vide = tout de suite, 5 h d’attente au plus)', default: ''}
 permissions:
   contents: read
 concurrency:
-  group: publication
+  group: manuel
   cancel-in-progress: false
 jobs:
   manuel:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: '3.12', cache: pip}
       - run: pip install -q -r requirements.txt
+      - name: Attendre l'heure choisie
+        if: inputs.heure != ''
+        env:
+          HEURE: ${{ inputs.heure }}
+        run: |
+          a=$(( $(date -u -d "$(date -u +%F) $HEURE" +%s) - $(date -u +%s) ))
+          if [ $a -gt 18000 ]; then echo "::error::Plus de 5 h d'attente"; exit 1; fi
+          if [ $a -gt 0 ]; then echo "Attente : $((a / 60)) min"; sleep $a; fi
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           NOM: ${{ inputs.nom }}
