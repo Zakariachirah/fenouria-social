@@ -1,0 +1,44 @@
+{
+ "titre": "Votre vidéo montre tout, et on ne retient rien ?",
+ "titre_ar": "فيديو يعرض كل شيء ولا يعلق منه شيء؟",
+ "scenes": [
+  {
+   "titre": "1. De loin",
+   "titre_ar": "1. من بعيد",
+   "texte": "Le potier, son tour, son atelier.",
+   "texte_ar": "الخزاف ودولابه وورشته.",
+   "figure": "image"
+  },
+  {
+   "titre": "2. De près",
+   "titre_ar": "2. من قريب",
+   "texte": "Ses deux mains sur l’argile.",
+   "texte_ar": "يداه على الطين.",
+   "figure": "marque"
+  },
+  {
+   "titre": "3. Très près",
+   "titre_ar": "3. من قريب جدا",
+   "texte": "Ses doigts qui façonnent le bord.",
+   "texte_ar": "أصابعه وهي تشكل الحافة.",
+   "figure": "com"
+  }
+ ],
+ "fin": "Un seul geste, trois distances.",
+ "fin_ar": "حركة واحدة، ثلاث مسافات.",
+ "legende": "Pour votre prochaine vidéo, filmez un seul geste de métier à trois distances.\n\nComptez environ 7 secondes par plan. Essuyez l’objectif, placez-vous près d’une fenêtre, posez le téléphone sur un support et approchez-le au lieu de zoomer. Gardez le vrai son du geste. Terminez par une action écrite à l’écran : « Passez à l’atelier ».\n\nAu café, filmez le café qu’on verse. Au salon, le coup de ciseaux. Au garage, la roue qu’on resserre.\n\nEnvoyez cette idée à un ami commerçant. Et vous, quel geste allez-vous filmer ?",
+ "legende_ar": "في الفيديو القادم، صور حركة واحدة من حرفتك من ثلاث مسافات.\n\nخصص حوالي 7 ثوان لكل لقطة. امسح عدسة الهاتف، وقف قرب نافذة، وثبت الهاتف على حامل، وقربه بدل استعمال الزوم. احتفظ بالصوت الحقيقي للحركة. واختم بدعوة مكتوبة على الشاشة: «مرحبا بكم في الورشة».\n\nفي المقهى، صور صب القهوة. في صالون الحلاقة، ضربة المقص. في الكراج، شد العجلة.\n\nأرسل الفكرة إلى صديق تاجر. وأنت، أي حركة ستصور؟",
+ "hashtags": [
+  "videoautelephone",
+  "artisanatsafi",
+  "commercantsmaroc"
+ ],
+ "hashtags_ar": [
+  "التصوير_بالهاتف",
+  "حرفيو_آسفي"
+ ],
+ "theme": "video",
+ "format": "reel",
+ "id": "claude-2026-12-30",
+ "auteur": "claude"
+}
