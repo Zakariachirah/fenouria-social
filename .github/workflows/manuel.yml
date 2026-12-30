@@ -1,0 +1,29 @@
+name: Publication manuelle
+on:
+  workflow_dispatch:
+    inputs:
+      nom: {description: 'Dossier dans manuel/', required: true}
+      sha: {description: 'Commit de la branche « manuel »', required: true}
+      mode: {type: choice, options: [controler, publier], default: controler}
+permissions:
+  contents: read
+concurrency:
+  group: publication
+  cancel-in-progress: false
+jobs:
+  manuel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -q -r requirements.txt
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          NOM: ${{ inputs.nom }}
+          SHA: ${{ inputs.sha }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          options=(); [ "$MODE" = publier ] && options+=(--publier)
+          python manuel.py "$NOM" --sha "$SHA" "${options[@]}"

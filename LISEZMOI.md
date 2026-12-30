@@ -36,3 +36,6 @@ Un jour carrousel, un jour reel : chaque sujet change de format d'une semaine à
 `publier.py` programme du jour · `redaction.py` écriture et contrôles · `dessin.py` images et vidéo · `instagram.py` publication · `marque/` charte · `audio/` musiques · `tests/` contrôles automatiques.
 
 Musiques composées à partir d'instruments du domaine public (VSCO 2 CE et Sonic Pi, CC0). Polices Schibsted Grotesk et Alexandria (OFL).
+
+## Publier un reel fait à la main
+Mettre `reel.mp4` et `couverture.jpg` sur la branche `manuel`, la légende dans `manuel/<nom>/legende.txt`, puis lancer « Publication manuelle ». Le mode `controler` ne publie rien.
