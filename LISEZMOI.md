@@ -39,3 +39,6 @@ Musiques composées à partir d'instruments du domaine public (VSCO 2 CE et Soni
 
 ## Publier un reel fait à la main
 Mettre `reel.mp4` et `couverture.jpg` sur la branche `manuel`, la légende dans `manuel/<nom>/legende.txt`, puis lancer « Publication manuelle ». Le mode `controler` ne publie rien.
+
+## Publier une série de stories
+Déposer les fichiers et `liste.json` sur la branche `stories`, puis lancer « Série de stories ».
